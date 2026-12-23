@@ -963,7 +963,7 @@ const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
 const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFL={leger:'Effort léger',modere:'Effort modéré',fort:'Effort fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='22 · 23 déc. 2026';
+const APPV='23 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -1070,20 +1070,21 @@ function eqKm(p,l){
 function altM(t,m){const x=clamp(m/t.s,0,t.e.length-1),k=Math.floor(x);return k>=t.e.length-1?t.e.at(-1):t.e[k]+(t.e[k+1]-t.e[k])*(x-k)}
 const memo=new Map();
 function times(p,k){
-  const key=p.id+k;const sig=JSON.stringify([p.mode,p.pts.map(x=>[x.km,x.dp,x.dm,x.tech,x.fat,x.ov,x.h,x.pause,x.type]),p.segs,p.alt0,p.sc,S.cfg,trkOf(p)?.L]);const m=memo.get(key);if(m&&m.sig===sig)return m.r;
+  const key=p.id+k;const sig=JSON.stringify([p.mode,p.pts.map(x=>[x.km,x.dp,x.dm,x.tech,x.fat,x.ov,x.h,x.pause,x.type]),p.segs,p.alt0,p.sc,S.cfg,trkOf(p)?.L,p.keep?.pause]);const m=memo.get(key);if(m&&m.sig===sig)return m.r;
   const C=cfg(),P=scP(p,k),L=legs(p),tk=C.tech/100,n=p.pts.length;
   const lastOf={};L.forEach((l,i)=>lastOf[l.w]=i);
   const pauseAfter=i=>{const l=L[i];return lastOf[l.w]===i&&l.w<n-1?(+p.pts[l.w].pause||0)*60:0};
+  const pz=p.mode==='simple'?(p.keep?.pause||0)*60:0; /* pauses des sections cumulées */
   const base=L.map(l=>l.dist>0?eqKm(p,l)*P.p:(+l.h||0)*3600);
   let T=base.reduce((a,b)=>a+b,0),out=[],est=[],F=[];
   for(let it=0;it<5;it++){
     const Fend=P.f??Math.min(150,C.fatigue*Math.max(0,T/3600-1));let el=0;out=[];est=[];F=[];
     L.forEach((l,i)=>{let t=base[i],f=0;if(l.dist>0){t*=1+l.tech*tk;const mid=el+t/2;f=l.fat??(T>3600?Fend*clamp((mid-3600)/(T-3600),0,1):0);t*=1+f/100}
-      est.push(t);F.push(f);const tt=l.ov?.[k]??t;out.push(tt);el+=tt+pauseAfter(i)});
+      est.push(t);F.push(f);const tt=l.ov?.[k]??t;out.push(tt);el+=tt+pauseAfter(i)});el+=pz;
     if(Math.abs(el-T)<1){T=el;break}T=el;
   }
   const arr=new Array(n).fill(0),dep=new Array(n).fill(0),end=[];let el=0,mov=0;
-  L.forEach((l,i)=>{el+=out[i];mov+=out[i];end.push(el);arr[l.w]=el;el+=pauseAfter(i);dep[l.w]=el});
+  L.forEach((l,i)=>{el+=out[i]+(i===L.length-1?pz:0);mov+=out[i];end.push(el);arr[l.w]=el;el+=pauseAfter(i);dep[l.w]=el});
   for(let w=1;w<n;w++)if(!L.some(l=>l.w===w)){arr[w]=dep[w-1];dep[w]=arr[w]}
   const dist=L.reduce((a,l)=>a+(l.dist>0?l.dist:0),0),dp=L.reduce((a,l)=>a+(l.dp||0),0),dm=L.reduce((a,l)=>a+(l.dm||0),0);
   const r={L,t:out,est,F,arr,dep,end,T:el,mov,dist,dp,dm,P,Fend:P.f??Math.min(150,C.fatigue*Math.max(0,T/3600-1))};
@@ -1105,7 +1106,7 @@ function syncTxt(){const s=Store.status();
   if(s.err?.kind==='net')return n?'Hors ligne · '+n:'Hors ligne';
   if(s.err)return 'Réessayer';
   return n||'À jour'}
-function sync(){const el=$('#sync'),t=S.state==='loading'?'Chargement…':syncTxt();el.textContent=t;el.dataset.ok=t==='À jour'?'1':'0';const i=$('#syinfo');if(i)i.textContent=syncInfo();const b=$('#banner');if(b){const x=banner();if(b.innerHTML!==x)b.innerHTML=x}}
+function sync(){const el=$('#sync'),t=S.state==='loading'?'Chargement…':syncTxt();if(el.textContent!==t){el.textContent=t;el.dataset.ok=t==='À jour'?'1':'0'}const i=$('#syinfo');if(i){const x=syncInfo();if(i.textContent!==x)i.textContent=x}const b=$('#banner');if(b){const x=banner();if(b.innerHTML!==x)b.innerHTML=x}}
 function syncInfo(){const s=Store.status();if(!s.conf)return 'Pas encore connecté. Tes modifications restent sur cet appareil.';
   const e=s.err&&!s.running?({net:'Sheet injoignable, nouvel essai au retour du réseau. ',auth:'Clé refusée par le Sheet. '}[s.err.kind]??`Erreur : ${s.err.message}. `):'';
   return e+(s.queued?`${s.queued} modification${s.queued>1?'s':''} à envoyer. `:s.err?'':'Tout est envoyé. ')+(s.last?`Dernière lecture du Sheet : ${new Date(s.last).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:'')}
@@ -1118,12 +1119,41 @@ function touch(p){memo.clear();const{id,...d}=p;const R=d.pts?times(p,'m'):null;
 let later=false;
 function rr(){const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){later=true;return}render()}
 app.addEventListener('focusout',()=>{if(later){later=false;setTimeout(rr,0)}});
+/* ---- ne redessiner que ce qui change ----
+   draw() compare le nouveau HTML à la page et ne touche qu'aux éléments différents. Quand on change d'écran (key), tout est remplacé. */
+function draw(el,html,key){
+  if(el._key!==key||!el.firstChild){el._key=key;el.innerHTML=html;return}
+  const t=document.createElement('template');t.innerHTML=html;morph(el,t.content);
+  /* les champs reprennent la valeur du HTML, comme s'ils venaient d'être créés */
+  el.querySelectorAll('input,select,textarea').forEach(f=>{
+    if(f.type==='file')return;
+    if(f.tagName==='SELECT'){const i=Math.max(0,[...f.options].findLastIndex(o=>o.defaultSelected));if(f.selectedIndex!==i)f.selectedIndex=i}
+    else if(f.type==='checkbox'||f.type==='radio'){if(f.checked!==f.defaultChecked)f.checked=f.defaultChecked}
+    else if(f.value!==f.defaultValue)f.value=f.defaultValue});
+}
+function morph(a,b){
+  const A=[...a.childNodes],B=[...b.childNodes];let i=0,x=A.length,y=B.length;
+  while(i<x&&i<y&&A[i].isEqualNode(B[i]))i++;
+  while(x>i&&y>i&&A[x-1].isEqualNode(B[y-1])){x--;y--}
+  const end=A[x]||null;
+  for(let k=i;k<Math.max(x,y);k++){
+    const o=k<x?A[k]:null,n=k<y?B[k]:null;
+    if(!n)o.remove();else if(!o)a.insertBefore(n,end);
+    else if(o.nodeName!==n.nodeName||(o.nodeType===1&&(o.id!==n.id||o.dataset.b!==n.dataset.b)))o.replaceWith(n);
+    else if(o.nodeType!==1){if(o.data!==n.data)o.data=n.data}
+    else{for(const t of [...o.attributes])if(!n.hasAttribute(t.name))o.removeAttribute(t.name);
+      for(const t of n.attributes)if(o.getAttribute(t.name)!==t.value)o.setAttribute(t.name,t.value);
+      morph(o,n)}
+  }
+}
 function render(){
+  later=false;
   if(lvOpen)return; /* l'écran Live est seul à l'écran */
   const v=S.view==='plan'&&!plan()?'plans':S.view;
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='plan'?'plans':v)?'page':'false'));
   const cx=app.querySelector('.nchips')?.scrollLeft;if(v!=='plan'||S.tab!=='nutri')app.style.minHeight='';
-  app.innerHTML=`<div id="banner">${banner()}</div>`+(v==='plan'?vPlan():v==='foods'?vFoods():v==='gear'?vGearDb():v==='cfg'?vCfg():vPlans());
+  const html=`<div id="banner">${banner()}</div>`+(v==='plan'?vPlan():v==='foods'?vFoods():v==='gear'?vGearDb():v==='cfg'?vCfg():vPlans());
+  draw(app,html,v==='plan'?[v,S.pid,S.tab,S.nm].join():v);
   if(v==='foods')filterFoods();
   const nc=app.querySelector('.nchips'),nb=nc?.querySelector('[aria-pressed=true]');if(nc){nc.scrollLeft=cx||0;if(nb.offsetLeft<nc.scrollLeft+8||nb.offsetLeft+nb.offsetWidth>nc.scrollLeft+nc.clientWidth-8)nc.scrollLeft=nb.offsetLeft-60}
   if(v==='gear')gdFilter();
@@ -1209,7 +1239,7 @@ function vParcours(p){
 <label class="fld"><span>D− (m)</span><input inputmode="numeric" data-b="pts.${i}.dm" data-t="num" value="${inv(b.dm,0)}" ${ro?'readonly':''}></label>
 ${b.km>0?'':`<label class="fld"><span>Durée (h), sans distance</span><input inputmode="decimal" data-b="pts.${i}.h" data-t="num" value="${inv(b.h,2)}"></label>`}</div>
 ${b.km>0?`<div class="fld" style="margin-top:14px"><span>Technicité</span>${techSeg('pts.'+i+'.tech',b.tech||0)}</div>`:'<p class="note">Sans distance, la durée est saisie à la main et ne dépend pas des scénarios.</p>'}
-<p class="note" style="margin-bottom:0">Pour ajouter des ravitos et des assistances, passe en mode Sections.</p></section>`;
+<p class="note" style="margin-bottom:0">${p.keep?`Tes ${p.keep.pts.length-1} sections sont cumulées ici${p.keep.pause?`, avec ${p.keep.pause} min de pause`:''}. Elles sont gardées : repasse en Sections ou en Précis pour les retrouver.`:'Pour ajouter des ravitos et des assistances, passe en mode Sections.'}</p></section>`;
   }else{
     right=`<section class="card"><h3>Points de passage</h3><p class="note" style="margin-top:0">Chaque point découpe le parcours en sections. Dans Nutrition, tu dis ce que tu consommes sur chaque section ; ton sac se refait au départ et aux <span class="badge assist">Assistance</span>.${p.mode==='sections'?' Le D+ et le D− de chaque section comptent tous les deux dans le temps.':''}</p><ul class="ptl">${p.pts.map((x,i)=>ptRow(p,x,i)).join('')}</ul><div style="margin-top:12px"><button class="btn" data-a="addPt">+ Ajouter un point</button></div></section>`;
     if(p.mode==='precis')right+=tr?segCard(p,tr):manualSegs(p);
@@ -1489,8 +1519,8 @@ function vNCmp(p){
 /* survol ou toucher : la section pointée est surlignée sur tous les graphiques, avec ses valeurs */
 function ncHover(e){
   const w=e.target.closest?.('.ncw'),tip=$('.nctip');if(!tip)return;
-  if(!w||!NCD){tip.hidden=true;document.querySelectorAll('.nhl').forEach(r=>r.setAttribute('width',0));return}
-  const D=NCD,G=ncGeo(),p=plan(),r=w.getBoundingClientRect(),v=((e.clientX-r.left)/r.width*G.W-G.l)/(G.W-G.l-G.r)*D.X,q=D.secs.find(x=>v<x.b)||D.secs.at(-1),on=ncOn();
+  if(!w||!NCD){if(tip.hidden)return;tip.hidden=true;document.querySelectorAll('.nhl').forEach(r=>r.setAttribute('width',0));return}
+  const D=NCD,G=ncGeo(),p=plan(),r=w.getBoundingClientRect(),v=((e.clientX-r.left)/r.width*G.W-G.l)/(G.W-G.l-G.r)*D.X,q=D.secs.find(x=>v<x.b)||D.secs.at(-1),on=ncOn();if(!tip.hidden&&tip.dataset.i===String(q.i))return;tip.dataset.i=q.i;
   const X=t=>G.l+t/D.X*(G.W-G.l-G.r);document.querySelectorAll('.nhl').forEach(x=>{x.setAttribute('x',X(q.a));x.setAttribute('width',X(q.b)-X(q.a))});
   const rows=NCM.flatMap(m=>['r','p'].filter(k=>on.includes(m[0]+':'+k)).map(k=>`<li><i class="l${k}" style="border-color:${m[3]}"></i><b>${q[k]?nf(q[k][m[0]]):'–'}</b> ${m[2]}/h <small>${m[1]} · ${k==='r'?'réel':'prévu'}</small></li>`)).join('');
   tip.innerHTML=`<strong>${secName(p,q.i)}</strong>${D.byKm?`<small>km ${nf(q.a,1)} → ${nf(q.b,1)}</small>`:''}<ul>${rows}</ul>`;tip.hidden=false;
@@ -2187,7 +2217,7 @@ function importGPX(txt,fname){
   const p=plan();const g=parseGPX(txt),t=profileOf(g.raw);
   S.tracks[p.id]=t;p.trk={name:g.name||fname.replace(/\.gpx$/i,''),L:t.L};
   let added=0;
-  if(g.wpts.length&&p.pts.length===2){
+  if(g.wpts.length&&p.pts.length===2&&!p.keep){
     const L=t.L;const found=g.wpts.map(w=>{let bi=0,bd=1e12;g.raw.forEach((r,i)=>{const d=(r.lat-w.lat)**2+(r.lon-w.lon)**2;if(d<bd){bd=d;bi=i}});return{...w,km:g.raw[bi].d/1000}}).filter(w=>w.km>0.3&&w.km<L/1000-0.3).sort((a,b)=>a.km-b.km);
     found.forEach(w=>{const s=w.name+' '+w.type,as=/assist|crew|base de vie|sac|drop/i.test(s),food=/ravit|aid|refresh|rifug|refug|food|cp\b/i.test(s),eau=/\beau\b|water|fontaine|source/i.test(s);const type=as?'assist':food?'complet':eau?'eau':'none';p.pts.splice(p.pts.length-1,0,{id:uid(),name:w.name||'Point',km:Math.round(w.km*100)/100,type,pause:as?10:food?3:eau?1:0,items:[],onsite:[],effort:as?'leger':undefined});added++});
     if(added&&p.mode==='simple')p.mode='sections';
@@ -2222,9 +2252,44 @@ function sortPts(p){const a=p.pts[0],z=p.pts.at(-1),mid=p.pts.slice(1,-1).sort((
 function mergeEat(p,i){const x=p.pts[i],y=p.pts[i-1];if(!y||!x?.eat?.length)return;y.eat=y.eat||[];x.eat.forEach(it=>{const o=y.eat.find(z=>z.f===it.f&&(z.m||'run')==='run');if(o)o.q=Math.round((+o.q+ +it.q)*100)/100;else y.eat.push({f:it.f,q:+it.q,m:'run'})});if(x.ate!=null||y.ate!=null){y.ate=agg([...realList(y),...realList(x)])}}
 function demote(){}
 function demote0(p,i,newType){const x=p.pts[i];if(x.type==='assist'&&newType!=='assist')carryBack(p,i);if(!RAV.has(newType)&&x.onsite?.length){merge(p.pts[prevPick(p,i)].items,x.onsite);x.onsite=[]}}
+/* Passer en Simple cumule tout sur une seule section, sans rien perdre : les points d'origine restent dans p.keep,
+   et reviennent dès qu'on repasse en Sections ou en Précis, avec ce qui a été changé entre-temps. */
+const sumQ=l=>{const m=new Map();(l||[]).forEach(it=>m.set(it.f,Math.round(((m.get(it.f)||0)+(+it.q||0))*100)/100));return m};
+function foldPts(p){
+  if(p.pts.length<3)return;
+  const src=structuredClone(p.pts),n=src.length,a=p.pts[0],z=p.pts[n-1],R=times(p,'m'),secs=src.slice(0,-1);
+  const eh={};nsecs(p).forEach(ns=>{const e=src[ns.a].effort||'leger';eh[e]=(eh[e]||0)+nsecH(p,ns,'m')});
+  a.effort=Object.entries(eh).sort((x,y)=>y[1]-x[1])[0][0];
+  a.eat=[...sumQ(secs.flatMap(x=>x.eat||[]))].map(([f,q])=>({f,q,m:'run'}));
+  if(secs.some(x=>x.ate!=null))a.ate=[...sumQ(secs.flatMap(x=>x.ate??x.eat??[]))].map(([f,q])=>({f,q}));
+  z.dp=Math.round(R.dp);z.dm=Math.round(R.dm);if(!(z.km>0))z.h=R.mov/3600;
+  z.tech=R.dist>0?Math.round(R.L.reduce((t,l)=>t+(l.dist>0?l.tech*l.dist:0),0)/R.dist*100)/100:0;
+  const ov={};SCK.forEach(k=>{if(R.L.some(l=>l.ov?.[k]!=null))ov[k]=Math.round(times(p,k).mov)});
+  delete z.fat;delete z.ov;if(Object.keys(ov).length)z.ov=ov;
+  p.pts=[a,z];
+  p.keep={pts:src,pause:src.slice(1,-1).reduce((t,x)=>t+(+x.pause||0),0),a:structuredClone(a),z:structuredClone(z)};
+}
+function unfoldPts(p){
+  const k=p.keep;if(!k?.pts?.length)return;
+  const a=p.pts[0],z=p.pts.at(-1),pts=structuredClone(k.pts),secs=pts.slice(0,-1),e=pts.at(-1),same=(x,y)=>JSON.stringify(x??null)===JSON.stringify(y??null);
+  /* écart entre ce qui était cumulé et ce qu'il y a maintenant : ajouts sur la première section, retraits en partant de la fin */
+  const apply=(key,was,now)=>{const A=sumQ(was),B=sumQ(now);new Set([...A.keys(),...B.keys()]).forEach(f=>{
+    let d=Math.round(((B.get(f)||0)-(A.get(f)||0))*100)/100;
+    if(d>0){const l=secs[0][key]=secs[0][key]||[],o=l.find(x=>x.f===f&&(x.m||'run')==='run');if(o)o.q=Math.round((+o.q+d)*100)/100;else l.push(key==='eat'?{f,q:d,m:'run'}:{f,q:d})}
+    for(let i=secs.length-1;i>=0&&d<0;i--){const l=secs[i][key]||[];for(let j=l.length-1;j>=0&&d<0;j--)if(l[j].f===f){const t=Math.min(+l[j].q,-d);l[j].q=Math.round((l[j].q-t)*100)/100;d=Math.round((d+t)*100)/100;if(l[j].q<=0)l.splice(j,1)}}})};
+  if(!same(a.ate,k.a.ate)){if(a.ate==null)secs.forEach(x=>delete x.ate);else{secs.forEach(x=>x.ate??=[...sumQ(x.eat)].map(([f,q])=>({f,q})));apply('ate',k.a.ate??k.a.eat,a.ate)}}
+  apply('eat',k.a.eat,a.eat);
+  if(a.effort!==k.a.effort)secs.forEach(x=>x.effort=a.effort);
+  secs[0].name=a.name;e.name=z.name;
+  if(!same(z.km,k.z.km))e.km=z.km;
+  if(!same(z.tech,k.z.tech))pts.slice(1).forEach(x=>x.tech=z.tech);
+  for(const d of ['dp','dm'])if(!same(z[d],k.z[d]))e[d]=Math.max(0,(+e[d]||0)+(+z[d]||0)-(+k.z[d]||0));
+  if(!(z.km>0)&&!same(z.h,k.z.h)&&k.z.h>0)pts.slice(1).forEach(x=>{if(x.h)x.h=Math.round(x.h*z.h/k.z.h*100)/100});
+  p.pts=pts;delete p.keep;
+}
 function setMode(p,m){
   if(m===p.mode)return;
-  if(m==='simple'&&p.pts.length>2){const z=p.pts.at(-1);for(let i=p.pts.length-2;i>0;i--){demote(p,i,'none');}const R=times(p,'m');z.dp=Math.round(R.dp);z.dm=Math.round(R.dm);if(!(z.km>0))z.h=R.T/3600;p.pts=[p.pts[0],z]}
+  if(m==='simple')foldPts(p);else unfoldPts(p);
   if(m==='precis'&&!p.segs?.length&&!trkOf(p)){p.alt0=p.alt0??0;p.segs=p.pts.slice(1).filter(x=>x.km>0).map(x=>({km:x.km,alt:0}))}
   p.mode=m;memo.clear();S.selLeg=null;
   if(trkOf(p))trackStats(p);
@@ -2239,7 +2304,7 @@ const A={
   progTpl(){const p=plan();progTpl(p);touch(p);S.ed=S.ed||{};S.ed.prog=true;render()},
   progReset(){const p=plan(),was=p.prog.map(s=>s.ck.map(c=>c.ok));p.prog.forEach(s=>s.ck.forEach(c=>c.ok=false));touch(p);render();toast('Tout est décoché',()=>{p.prog.forEach((s,j)=>s.ck.forEach((c,k)=>c.ok=was[j][k]));touch(p);render()})},
   pmenu(){const m=$('.pmenu'),b=$('.pmb');if(!m)return;m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden)m.querySelector('button').focus()},
-  dupPlan(){const p=plan(),c=structuredClone(p);c.id=uid();c.name=p.name+' (copie)';c.t=Date.now();c.pts.forEach(x=>x.id=uid());c.gear.forEach(e=>e.ok=false);c.gearDone=false;delete c.trk;delete c.real;delete c.live;S.plans[c.id]=c;touch(c);openPlan(c.id);toast(p.trk?'Plan dupliqué, sans le GPX':'Plan dupliqué')},
+  dupPlan(){const p=plan(),c=structuredClone(p);c.id=uid();c.name=p.name+' (copie)';c.t=Date.now();c.pts.forEach(x=>x.id=uid());c.keep?.pts.forEach(x=>x.id=uid());c.gear.forEach(e=>e.ok=false);c.gearDone=false;delete c.trk;delete c.real;delete c.live;S.plans[c.id]=c;touch(c);openPlan(c.id);toast(p.trk?'Plan dupliqué, sans le GPX':'Plan dupliqué')},
   async delPlan(){const p=plan(),tk=k=>Store.track(k).catch(()=>''),[tr,re]=await Promise.all([p.trk?tk(p.id):'',p.real?tk('real:'+p.id):'']);delete S.plans[p.id];save('plans/'+p.id,null);S.view='plans';render();toast('Plan supprimé',()=>{S.plans[p.id]=p;touch(p);if(tr)save('tracks/'+p.id,tr);if(re)save('tracks/real:'+p.id,re);render()})},
   gpx(){const f=$('#gpx');f.value='';f.click()},
   noGpx(){const p=plan(),t=S.tracks[p.id],trk=p.trk;delete S.tracks[p.id];delete p.trk;save('tracks/'+p.id,null,0);touch(p);render();toast('GPX retiré',()=>{S.tracks[p.id]=t;p.trk=trk;save('tracks/'+p.id,encTrack(t),0);touch(p);render()})},
@@ -2427,26 +2492,26 @@ function lvDraw(){
   const top=`<div class="lv-top"><button data-lv="hide">‹ Plan</button><span>${esc(p.name)}</span>${LV.t0&&!LV.stop?'<button data-lv="stop">Fin</button>':'<i></i>'}</div>`;
   if(!LV.t0){
     const [a,b]=p.start.split(':').map(Number),d=new Date();d.setHours(a,b,0,0);const ago=Date.now()-d;
-    lvEl.innerHTML=top+`<div class="lv-in"><h2>Prêt ?</h2><p>Le chrono part quand tu touches Départ. À chaque point, touche Passage en arrivant.</p>
+    draw(lvEl,top+`<div class="lv-in"><h2>Prêt ?</h2><p>Le chrono part quand tu touches Départ. À chaque point, touche Passage en arrivant.</p>
 <div class="seg" role="group" aria-label="Scénario suivi">${SCK.map(k=>`<button data-lv="sc" data-k="${k}" aria-pressed="${LV.sc===k}">${SC[k]}<small>${hm(times(p,k).T)}</small></button>`).join('')}</div>
-${ago>6e4&&ago<432e5?`<button class="lv-b2" data-lv="go0" data-t="${+d}">Je suis parti à ${lvHM(+d)}</button>`:''}</div><div class="lv-foot"><button class="lv-go" data-lv="go">Départ</button></div>`;return}
+${ago>6e4&&ago<432e5?`<button class="lv-b2" data-lv="go0" data-t="${+d}">Je suis parti à ${lvHM(+d)}</button>`:''}</div><div class="lv-foot"><button class="lv-go" data-lv="go">Départ</button></div>`,'pret');return}
   const N=lvNow(p),fin=LV.stop||N.done;
   if(fin){
     const e=N.at(N.cur);
-    lvEl.innerHTML=top+`<div class="lv-in"><h2>${N.done?'Arrivée !':'Terminer le Live ?'}</h2>${N.cur?`<div class="lv-ch">${hms((e-LV.t0)/1000)}</div><p>${N.done?`${dlt(N.late)} vs ${SC[LV.sc].toLowerCase()}`:`Dernier passage : ${esc(p.pts[N.cur].name)}`}</p>`:'<p>Aucun passage noté.</p>'}
+    draw(lvEl,top+`<div class="lv-in"><h2>${N.done?'Arrivée !':'Terminer le Live ?'}</h2>${N.cur?`<div class="lv-ch">${hms((e-LV.t0)/1000)}</div><p>${N.done?`${dlt(N.late)} vs ${SC[LV.sc].toLowerCase()}`:`Dernier passage : ${esc(p.pts[N.cur].name)}`}</p>`:'<p>Aucun passage noté.</p>'}
 <p>${LV.log.length?'Ce que tu as noté remplacera la nutrition réelle des sections courues.':'Aucune prise notée : la nutrition réelle ne change pas.'}</p>${lvPasses(p,N)}
 <button class="lv-b2" data-lv="${N.done&&!LV.stop?'undo':'resume'}">${N.done&&!LV.stop?'Annuler l’arrivée':'Reprendre le Live'}</button><button class="lv-b2 dng" data-lv="wipe">Effacer ce Live</button></div>
-${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save">Enregistrer dans le plan</button></div>':''}`;clearTimeout(lvT);return}
+${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save">Enregistrer dans le plan</button></div>':''}`,'fin');clearTimeout(lvT);return}
   const c=N.cur,A=p.pts[c],B=p.pts[c+1],eta=N.pred(c+1),r=recap(p,c+1),li=l=>l.map(it=>`${fname(it.f)} × ${nf(it.q,2)}`).join(', ');
   let cut='';if(B.cut){const st=lvHM(LV.t0),e=clockMin(st,(eta-LV.t0)/1000),m=Math.round(cutMin(st,B.cut,e)-e);cut=`<p class="${m<15?'w':''}">Barrière ${esc(B.cut)} · ${m>=0?`${dur(m*60)} de marge`:`${dur(-m*60)} trop tard`}</p>`}
   const km=A.km!=null&&B.km!=null?`km ${nf(A.km,1)} → ${nf(B.km,1)}`:'',dp=N.M.L.filter(l=>l.w===c+1).reduce((t,l)=>t+(l.net?Math.max(0,(l.g||0)*l.dist):(l.dp||0)),0);
   const F=lvFoods(p,c),oth=agg(p.pts.flatMap(x=>x.eat||[])).filter(it=>!F.some(x=>x.f===it.f));
-  lvEl.innerHTML=top+`<div class="lv-in"><div class="lv-ch" id="lvch"></div>${c?`<p class="lv-l">${esc(A.name)} à ${lvHM(N.at(c))} · <b class="${N.late>30?'neg':'pos'}">${dlt(N.late)}</b> vs ${SC[LV.sc].toLowerCase()}</p>`:`<p class="lv-l">Départ à ${lvHM(LV.t0)}</p>`}
+  draw(lvEl,top+`<div class="lv-in"><div class="lv-ch" id="lvch"></div>${c?`<p class="lv-l">${esc(A.name)} à ${lvHM(N.at(c))} · <b class="${N.late>30?'neg':'pos'}">${dlt(N.late)}</b> vs ${SC[LV.sc].toLowerCase()}</p>`:`<p class="lv-l">Départ à ${lvHM(LV.t0)}</p>`}
 <div class="lv-n"><small>${['Depuis '+esc(A.name),km,dp>=1?`+${nf(dp)} m`:''].filter(Boolean).join(' · ')}</small><h2>${esc(B.name)}</h2><div><b>${lvHM(eta)}</b> <span id="lvin"></span></div>${cut}${r.site.length?`<p>Sur place : ${li(r.site)}</p>`:''}${r.take.length?`<p>À prendre : ${li(r.take)}</p>`:''}</div>
 ${F.length?`<ul class="lv-f">${F.map(x=>`<li class="${x.q&&x.n>=x.q?'ok':''}"><span>${fname(x.f)}</span><b>${nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</b><button data-lv="less" data-f="${esc(x.f)}" aria-label="Retirer ${fname(x.f)}" ${x.n>0?'':'disabled'}>−</button><button class="add" data-lv="add" data-f="${esc(x.f)}" data-q="${lvStep(x.f,x.q)}" aria-label="${fname(x.f)} pris">+${lvStep(x.f,x.q)}</button></li>`).join('')}</ul>`:'<p class="lv-l">Rien de prévu à manger sur cette section.</p>'}
 ${oth.length?`<details class="lv-d"><summary>Autre aliment</summary><div class="lv-o">${oth.map(x=>`<button data-lv="add" data-f="${esc(x.f)}" data-q="${lvStep(x.f,x.q)}">${fname(x.f)}</button>`).join('')}</div></details>`:''}
 ${lvPasses(p,N)}${c?`<button class="lv-b2" data-lv="undo">Annuler le passage à ${esc(A.name)}</button>`:''}</div>
-<div class="lv-foot"><button class="lv-go" data-lv="pass"><small>${c+1===N.n-1?'Arrivée':'Passage'}</small>${esc(B.name)}</button></div>`;
+<div class="lv-foot"><button class="lv-go" data-lv="pass"><small>${c+1===N.n-1?'Arrivée':'Passage'}</small>${esc(B.name)}</button></div>`,'point'+c);
   lvEta=eta;lvTick();
 }
 /* seule mise à jour automatique : deux textes, et rien du tout quand l'écran est éteint */
@@ -2519,9 +2584,10 @@ function applyData(d){
   if(d['config/besoins'])S.cfg=structuredClone(d['config/besoins']);
   memo.clear();
 }
+let rrT=0;const rrSoon=()=>{rrT||=setTimeout(()=>{rrT=0;rr()},150)}; /* plusieurs traces reçues = un seul redessin */
 async function boot(){
   try{
-    applyData(await Store.boot({change:sync,data(d){applyData(d);rr()},async track(k){const r=k.startsWith('real:'),id=r?k.slice(5):k,o=r?S.reals:S.tracks;if(r)delete o[id];else try{o[id]=decTrack(await Store.track(k))}catch(e){}delete o['_'+id];memo.clear();rr()}}));
+    applyData(await Store.boot({change:sync,data(d){applyData(d);rrSoon()},async track(k){const r=k.startsWith('real:'),id=r?k.slice(5):k,o=r?S.reals:S.tracks;if(r)delete o[id];else try{o[id]=decTrack(await Store.track(k))}catch(e){}delete o['_'+id];memo.clear();rrSoon()}}));
     for(const [id,x] of await Store.tracks())if(S.plans[id]?.trk){const t=decTrack(x);if(t)S.tracks[id]=t}
     memo.clear();S.state='ok';
   }catch(e){S.state='ok';toast('Stockage du téléphone indisponible : '+(e?.message||''))}

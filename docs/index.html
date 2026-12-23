@@ -798,19 +798,8 @@ input[type=range]{accent-color:var(--sig)}
 .nch text{fill:var(--mute);font-size:12px;font-family:Barlow,sans-serif}
 .nch .gl{stroke:var(--line);stroke-width:1}
 .nch path{fill:none}
-.nch .real{stroke:var(--sig);stroke-width:3}
-.nch .plan{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4;opacity:.8}
-.nch .need{stroke:var(--gla);stroke-width:1.5;stroke-dasharray:2 3}
-.nch .fru{stroke:var(--amb);stroke-width:2}
-.nch .fmax{stroke:var(--amb);stroke-width:1;stroke-dasharray:6 4;opacity:.6}
-.nch .nk{fill:var(--ale)}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mute)}
 .lgd i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
-.lgd i.real{border-color:var(--sig)}
-.lgd i.plan{border-top:2px dashed var(--ink)}
-.lgd i.need{border-top:2px dotted var(--gla)}
-.lgd i.fru{border-color:var(--amb)}
-.lgd i.fmax{border-top:1px dashed var(--amb)}
 .progl{display:grid;gap:10px;max-width:760px}
 .progl .grp{margin:14px 0 0}
 .pstep{margin:0;padding:12px 14px}
@@ -894,9 +883,36 @@ button.stc{cursor:pointer;min-height:32px}
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .banner .btn{margin-top:8px;display:block}
 .nhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 12px}
-.seg.mini button{min-height:36px;padding:4px 11px;font-size:13px}
+.seg.mini button{flex:0 0 auto;min-height:36px;padding:4px 11px;font-size:13px}
 .nsrc{margin:0 0 10px;font-size:13px}
 .nchips{position:relative}
+@media(max-width:760px){.nhead{flex-wrap:nowrap;gap:6px}.nhead .seg.mini button{padding:4px 7px;font-size:12px}}
+.ncw{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ncp{margin:14px 0 0}
+.ncp-h{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:4px;font-size:14px}
+.ncp-h .lgd{margin:0;gap:2px 12px}
+.nch .ln{stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.nch .ln.lp{stroke-width:2;stroke-dasharray:6 5}
+.nch .sp{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.nhl{fill:var(--ink);opacity:.07}
+.lgd i.lp,.nct i.lp,.nctip i.lp{border-top-style:dashed;border-top-width:2px}
+.ncx{position:relative;height:18px;font-size:12px;color:var(--mute)}
+.ncx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nctip{position:absolute;top:26px;z-index:3;width:max-content;max-width:250px;padding:8px 10px;background:var(--raise);border:1px solid var(--mute);border-radius:4px;box-shadow:0 8px 20px rgb(0 0 0/.5);pointer-events:none;font-size:13px}
+@media(max-width:760px){.nctip{top:auto;bottom:calc(100% - 12px)}} /* au-dessus, pour ne pas cacher la courbe */
+.nctip strong,.nctip>small{display:block}.nctip small{color:var(--mute)}
+.nctip ul{list-style:none;margin:6px 0 0;padding:0}
+.nctip i,.nct i{display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.ncc h4{margin:18px 0 6px;font-size:17px}.ncc h4 small{font:500 12px Barlow,sans-serif;color:var(--mute)}
+.nct{list-style:none;margin:0;padding:0;display:grid;gap:6px 28px}
+@media(min-width:900px){.nct{grid-template-columns:1fr 1fr}}
+.nct li{display:grid;grid-template-columns:minmax(0,1fr) 100px 108px;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.nct small{color:var(--mute);font-weight:500}
+.nct button{display:flex;align-items:center;min-height:36px;padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--mute);font-size:12px;font-weight:600}
+.nct button b{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+.nct button i{opacity:.35}
+.nct button[aria-pressed=true]{border-color:var(--mute);background:var(--raise);color:var(--ink)}.nct button[aria-pressed=true] i{opacity:1}
+.ncd{margin-top:14px}.ncd summary{min-height:32px;cursor:pointer}
 .efb{align-self:start;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;padding:4px 0}
 button.efb{min-height:36px;padding:4px 10px;border:1px solid var(--mute);border-radius:4px;background:var(--raise);color:var(--ink)}
 .efb i{font-style:normal;color:var(--mute)}
@@ -917,7 +933,7 @@ const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
 const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFL={leger:'Effort léger',modere:'Effort modéré',fort:'Effort fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='20 · 23 déc. 2026';
+const APPV='21 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -1368,10 +1384,11 @@ const secName=(p,i)=>`${esc(p.pts[i].name)} → ${esc(p.pts[i+1].name)}`;
 function secMeta(p,a,b,h){const M=times(p,S.sc),A=p.pts[a].km??(a?null:0),B=p.pts[b].km,dp=M.L.filter(l=>l.w>a&&l.w<=b).reduce((s,l)=>s+(l.net?Math.max(0,(l.g||0)*l.dist):(l.dp||0)),0);return [A!=null&&B!=null?`<b>km ${nf(A,1)} → ${nf(B,1)}</b>`:'',A!=null&&B>A?nf(B-A,1)+' km':'',dp>=1?'+'+nf(dp)+' m':'',hm(h*3600)].filter(Boolean).join(' · ')}
 /* une seule vue, toujours modifiable, pour le prévu et le réel : profil, sections, bilan à gauche, aliments à droite */
 function vNutri(p){
-  const real=S.nm==='real',k=real?'ate':'eat',hs=real?realHours(p):null,n=p.pts.length-1;
+  const cmp=S.nm==='cmp',real=S.nm==='real',k=real?'ate':'eat',hs=real?realHours(p):null,n=p.pts.length-1;
   if(n===1)S.ns=0;if(S.ns>=n)S.ns=n-1;const si=S.ns;
   const seg=(l,b)=>`<div class="seg mini" role="group" aria-label="${l}">${b}</div>`;
-  const head=`<div class="nhead">${seg('Nutrition prévue ou réelle',`<button data-nm="plan" aria-pressed="${!real}">Prévu</button><button data-nm="real" aria-pressed="${real}">Réel</button>`)}${!hs&&times(p,'m').dist>0?seg('Scénario',SCK.map(x=>`<button data-sc="${x}" aria-pressed="${S.sc===x}">${SC[x]}</button>`).join('')):''}</div>`;
+  const head=`<div class="nhead">${seg('Nutrition prévue, réelle ou comparée',`<button data-nm="plan" aria-pressed="${!real&&!cmp}">Prévu</button><button data-nm="real" aria-pressed="${real}">Réel</button><button data-nm="cmp" aria-pressed="${cmp}">Comparatif</button>`)}${!hs&&times(p,'m').dist>0?seg('Scénario',SCK.map(x=>`<button data-sc="${x}" aria-pressed="${S.sc===x}">${SC[x]}</button>`).join('')):''}</div>`;
+  if(cmp)return head+vNCmp(p);
   const pr=profile(p,{hl:si>=0?[p.pts[si].km,p.pts[si+1].km]:null,cls:'sm'}),prof=pr&&!pr.startsWith('<p')?`<div class="card nprof npick">${pr}</div>`:'';
   const chips=n>1?`<div class="fchips nchips" role="group" aria-label="Sections"><button data-ns="-1" aria-pressed="${si<0}">Total</button>${p.pts.slice(1).map((x,i)=>`<button data-ns="${i}" aria-pressed="${si===i}">${i+1} · ${esc(x.name)}</button>`).join('')}</div>`:'';
   const src=real?`<p class="note nsrc">${hs?'Durées de ton activité importée.':'Durées prévues : importe ton activité dans l’onglet Réel pour utiliser les vraies.'} Pré-rempli avec le prévu, corrige ce qui a changé.</p>`:'';
@@ -1394,6 +1411,62 @@ ${list.length?`<ul class="el">${list.map((it,j)=>itemRow(it,j,i,k,p)).join('')}<
 <div class="fbtn" style="margin-top:8px"><button class="btn" data-pick="${i}:${k}">+ Ajouter</button>${b2}</div>
 ${real?'':`<label class="fld" style="margin-top:14px"><span>Notes · ${esc(x.name)}</span><textarea data-b="pts.${i}.notes" data-t="txt" rows="2">${esc(x.notes||'')}</textarea></label>`}`;
 }
+/* ---- comparatif : débit par heure, constant sur chaque section, avec des liaisons entre les paliers ----
+   un graphique par unité (jamais deux échelles sur le même), tous alignés sur les mêmes km ; trait plein = réel, pointillé = prévu */
+const NCM=[['c','Glucides','g','#ff5f2e'],['w','Hydratation','ml','#338ced'],['kcal','Calories','kcal','#0aac23'],['g','Glucose','g','#00a888'],['fr','Fructose','g','#d28e05'],['p','Protéines','g','#e24d8b'],['f','Lipides','g','#9887ef']];
+const NCU=[['g','Grammes par heure'],['ml','Eau, ml par heure'],['kcal','Calories, kcal par heure']];
+const ncOn=()=>S.nc??=(()=>{try{const a=JSON.parse(localStorage.getItem('tp-nc'));if(Array.isArray(a))return a}catch(e){}return['c:r','c:p','w:r']})();
+let NCD=null;
+function ncData(p){
+  const hs=realHours(p),n=p.pts.length-1,ks=NCM.map(m=>m[0]),byKm=p.pts.every((x,i)=>i===0||(x.km!=null&&x.km>(p.pts[i-1].km??0)));
+  let t=0;const secs=[],tot={r:{h:0,E:{}},p:{h:0,E:{}}};
+  for(let i=0;i<n;i++){
+    const P=nutri(p,S.sc,i,'plan'),R=hs&&hs[i]==null?null:nutri(p,S.sc,i,'real',hs); /* section pas courue : pas de réel */
+    const rate=N=>N&&N.h>0?Object.fromEntries(ks.map(k=>[k,N.E[k]/N.h])):null;
+    [['p',P],['r',R]].forEach(([w,N])=>{if(N&&N.h>0){tot[w].h+=N.h;ks.forEach(k=>tot[w].E[k]=(tot[w].E[k]||0)+N.E[k])}});
+    secs.push({i,a:byKm?(p.pts[i].km??0):t,b:byKm?p.pts[i+1].km:t+P.h,p:rate(P),r:rate(R)});t+=P.h}
+  const avg=w=>Object.fromEntries(ks.map(k=>[k,tot[w].h?tot[w].E[k]/tot[w].h:null]));
+  return{secs,byKm,X:secs.at(-1).b,hs,avg:{p:avg('p'),r:avg('r')},ate:p.pts.some(x=>x.ate!=null)};
+}
+const ncGeo=()=>matchMedia('(max-width:760px)').matches?{W:360,H:150,l:38,r:6,t:8,b:6}:{W:1100,H:190,l:48,r:10,t:8,b:6};
+function ncPanel(D,unit,title,on){
+  const G=ncGeo(),iw=G.W-G.l-G.r,ih=G.H-G.t-G.b,ser=NCM.filter(m=>m[2]===unit).flatMap(m=>['r','p'].filter(w=>on.includes(m[0]+':'+w)).map(w=>({m,w})));if(!ser.length)return '';
+  const top=Math.max(1,...ser.flatMap(({m,w})=>D.secs.map(x=>x[w]?.[m[0]]||0))),raw=top*1.02/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(v=>v*mag).find(v=>v>=raw),mx=Math.ceil(top*1.02/st)*st;
+  const X=v=>G.l+v/D.X*iw,Y=v=>G.t+ih-v/mx*ih,f=v=>v.toFixed(1);
+  const path=(k,w)=>{let d='',pv=null;D.secs.forEach((q,j)=>{const v=q[w]?.[k];if(v==null){pv=null;return}
+    const nx=D.secs[j+1],has=nx&&nx[w]?.[k]!=null,ln=q.b-q.a,ease=(A,B)=>Math.min(D.X*.025,(A.b-A.a)*.35,(B.b-B.a)*.35);
+    if(pv==null)d+=`M${f(X(q.a))},${f(Y(v))}`;
+    if(has){const e=ease(q,nx),v2=nx[w][k];d+=`H${f(X(q.b-e))}C${f(X(q.b))},${f(Y(v))} ${f(X(q.b))},${f(Y(v2))} ${f(X(q.b+e))},${f(Y(v2))}`}else d+=`H${f(X(q.b))}`;pv=v});return d};
+  const grid=[];for(let v=0;v<=mx+1e-9;v+=st)grid.push(`<path d="M${G.l},${f(Y(v))}H${G.W-G.r}" class="gl"/><text x="${G.l-6}" y="${f(Y(v)+4)}" text-anchor="end">${nf(v,1)}</text>`);
+  const sep=D.secs.slice(1).map(q=>`<path d="M${f(X(q.a))},${G.t}V${G.t+ih}" class="sp"/>`).join('');
+  const lines=ser.map(({m,w})=>`<path d="${path(m[0],w)}" class="ln l${w}" stroke="${m[3]}"/>`).join('');
+  return `<div class="ncp"><div class="ncp-h"><b>${title}</b><span class="lgd">${ser.map(({m,w})=>`<span><i class="l${w}" style="border-color:${m[3]}"></i>${m[1]} · ${w==='r'?'réel':'prévu'}</span>`).join('')}</span></div>
+<svg class="nch" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="${title}, par section ; chiffres dans le tableau sous les courbes">${grid.join('')}${sep}<rect class="nhl" y="${G.t}" height="${ih}" x="0" width="0"/>${lines}</svg></div>`;
+}
+function vNCmp(p){
+  const D=NCD=ncData(p),on=ncOn();if(!(D.X>0))return '<p class="note">Pas de distance ni de durée : saisis-les dans Parcours pour tracer les courbes.</p>';
+  const note=!D.ate?(D.hs?'Prises réelles pas encore saisies : le réel reprend les quantités prévues, sur les durées de ton activité.':'Réel pas encore saisi : il est identique au prévu.'):D.hs?'Réel calculé sur les durées de ton activité importée.':'Réel calculé sur les durées prévues, faute d’activité importée.';
+  const pan=NCU.map(([u,t])=>ncPanel(D,u,t,on)).join('');
+  const G=ncGeo(),pc=v=>((G.l+v/D.X*(G.W-G.l-G.r))/G.W*100).toFixed(2),nt=G.W<500?4:8,raw=D.X/nt,mag=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(v=>v*mag).find(v=>v>=raw),tk=[];for(let v=0;v<=D.X+1e-9;v+=st)tk.push(v);
+  const ax=`<div class="ncx" aria-hidden="true">${tk.map((v,i)=>`<span style="left:${pc(v)}%">${nf(v,1)}${i===0?(D.byKm?' km':' h'):''}</span>`).join('')}</div>`;
+  const tog=`<ul class="nct">${NCM.map(([k,l,u,c])=>`<li><span class="nm">${l} <small>${u}/h</small></span>${[['r','Réel'],['p','Prévu']].map(([w,t])=>`<button data-nct="${k}:${w}" aria-pressed="${on.includes(k+':'+w)}" aria-label="${l} ${t.toLowerCase()}"><i class="l${w}" style="border-color:${c}"></i>${t}<b>${D.avg[w][k]==null?'–':nf(D.avg[w][k])}</b></button>`).join('')}</li>`).join('')}</ul>`;
+  const act=NCM.flatMap(m=>['r','p'].filter(w=>on.includes(m[0]+':'+w)).map(w=>[m,w]));
+  const tbl=act.length?`<details class="ncd"${S.ncd?' open':''}><summary>Voir les chiffres par section</summary><div class="scroll"><table class="cfg"><thead><tr><th>Section</th>${act.map(([m,w])=>`<th>${m[1]}<small>${w==='r'?'réel':'prévu'}, ${m[2]}/h</small></th>`).join('')}</tr></thead><tbody>${D.secs.map(q=>`<tr><th>${secName(p,q.i)}</th>${act.map(([m,w])=>`<td>${q[w]?nf(q[w][m[0]]):'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:'';
+  return `<p class="note nsrc">${note}</p><section class="card ncc"><h3>Réel et prévu, par heure</h3>${pan?`<div class="ncw">${pan}${ax}<div class="nctip" hidden></div></div>`:'<p class="note">Active au moins une valeur ci-dessous.</p>'}<h4>Valeurs affichées <small>moyenne par heure</small></h4>${tog}${tbl}</section>`;
+}
+/* survol ou toucher : la section pointée est surlignée sur tous les graphiques, avec ses valeurs */
+function ncHover(e){
+  const w=e.target.closest?.('.ncw'),tip=$('.nctip');if(!tip)return;
+  if(!w||!NCD){tip.hidden=true;document.querySelectorAll('.nhl').forEach(r=>r.setAttribute('width',0));return}
+  const D=NCD,G=ncGeo(),p=plan(),r=w.getBoundingClientRect(),v=((e.clientX-r.left)/r.width*G.W-G.l)/(G.W-G.l-G.r)*D.X,q=D.secs.find(x=>v<x.b)||D.secs.at(-1),on=ncOn();
+  const X=t=>G.l+t/D.X*(G.W-G.l-G.r);document.querySelectorAll('.nhl').forEach(x=>{x.setAttribute('x',X(q.a));x.setAttribute('width',X(q.b)-X(q.a))});
+  const rows=NCM.flatMap(m=>['r','p'].filter(k=>on.includes(m[0]+':'+k)).map(k=>`<li><i class="l${k}" style="border-color:${m[3]}"></i><b>${q[k]?nf(q[k][m[0]]):'–'}</b> ${m[2]}/h <small>${m[1]} · ${k==='r'?'réel':'prévu'}</small></li>`)).join('');
+  tip.innerHTML=`<strong>${secName(p,q.i)}</strong>${D.byKm?`<small>km ${nf(q.a,1)} → ${nf(q.b,1)}</small>`:''}<ul>${rows}</ul>`;tip.hidden=false;
+  const mid=(X(q.a)+X(q.b))/2/G.W*r.width,tw=tip.offsetWidth,right=X(q.b)/G.W*r.width+8,left=X(q.a)/G.W*r.width-tw-8;
+  tip.style.left=Math.max(0,Math.min(r.width-tw,right+tw<=r.width?right:left>=0?left:(mid<r.width/2?r.width-tw:0)))+'px';
+}
+document.addEventListener('pointermove',ncHover);document.addEventListener('pointerdown',ncHover);
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('ncd'))S.ncd=e.target.open},true);
 /* changer de section sans bouger la page, même si la nouvelle section est plus courte */
 function setNs(i){S.ns=i;const y=scrollY;render();app.style.minHeight=Math.ceil(y+innerHeight-app.getBoundingClientRect().top-scrollY)+'px';scrollTo(0,y)}
 /* petit menu du statut */
@@ -2211,6 +2284,8 @@ document.addEventListener('click',e=>{
   if(d.tab){const y0=scrollY;S.tab=d.tab;render();const ph=app.querySelector('.ph'),tb=app.querySelector('.tabs');if(ph&&tb){const y=ph.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(tb).marginTop)||0);if(y0>y)scrollTo(0,y)}return}
   if(d.sc){S.sc=d.sc;render();return}
   if(d.ns!==undefined){setNs(+d.ns);return}
+  if(d.nct){const a=ncOn(),i=a.indexOf(d.nct),y=b.getBoundingClientRect().top;if(i>=0)a.splice(i,1);else a.push(d.nct);try{localStorage.setItem('tp-nc',JSON.stringify(a))}catch(e){}
+    render();const nb=app.querySelector(`[data-nct="${d.nct}"]`);if(nb){scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true})}return}
   if(d.nm){S.nm=d.nm;render();return}
   if(d.ed){S.ed=S.ed||{};S.ed[d.ed]=d.on!=='1';render();const ph=app.querySelector('.ph'),tb=app.querySelector('.tabs');if(ph&&tb){const y=ph.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(tb).marginTop)||0);if(scrollY>y)scrollTo(0,y)}return}
   if(d.gons!==undefined){const i=+d.gons;S.tab='nutri';S.nm='plan';S.ns=Math.min(i,p.pts.length-2);render();scrollTo(0,0);return}

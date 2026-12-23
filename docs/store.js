@@ -5,7 +5,7 @@
  * Chemins : plans/<id>, foods/<id>, gear/<id>, config/besoins, tracks/<id>, tracks/real:<id>. */
 const Store = (() => {
   let db = null, conf = null, last = 0, queued = 0;
-  let running = false, again = null, timer = 0, err = null, lastAt = 0;
+  let running = false, again = null, timer = 0, err = null, lastAt = 0, paused = false;
   const seen = {};     // dernier contenu connu de cet onglet, pour ne redessiner que si ça change
   const editedAt = {}; // heure de la dernière modification locale
   const sentAt = {};   // heure de fin du dernier envoi
@@ -156,7 +156,7 @@ const Store = (() => {
 
   /* ---------- synchro ---------- */
   async function sync(full) {
-    if (!db || !conf) return;
+    if (!db || !conf || paused) return; // en Live : aucun réseau
     if (running) { again = again || full; return; }
     if (!navigator.onLine) { err = {kind: 'net'}; L.change(); return; }
     running = true; clearTimeout(timer); L.change();
@@ -185,6 +185,7 @@ const Store = (() => {
       return all;
     },
     save, sync,
+    pause(on) { paused = on; if (on) clearTimeout(timer); },
     async track(id) { // le téléphone d'abord, le Sheet sinon
       const h = await tx(['tracks'], 'readonly', t => req(t.get('tracks/' + id)));
       if (h) return h.s;

@@ -41,7 +41,7 @@ const Store = (() => {
     return JSON.stringify(o);
   }
   const sigTrk = p => p?.trk ? JSON.stringify([p.trk.name, p.trk.L]) : null;
-  const sigReal = p => p?.real ? JSON.stringify([p.real.name, p.real.T, p.real.L]) : null;
+  const sigReal = p => p?.real ? JSON.stringify([p.real.name, p.real.T, p.real.L].concat(p.real.v || [])) : null;
 
   /* ---------- API du Sheet ---------- */
   class ApiError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } }

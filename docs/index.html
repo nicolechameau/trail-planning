@@ -916,7 +916,7 @@ const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
 const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='19.1 · 23 déc. 2026';
+const APPV='19.2 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -1901,6 +1901,18 @@ function parseActGPX(txt){
   if(!out.length)throw new Error(doc.getElementsByTagName('trkpt').length?'Ce GPX n’a pas d’heures de passage : exporte l’activité depuis ta montre ou Strava.':'Aucune trace dans ce fichier.');
   return out;
 }
+/* arrêts : au moins 20 s en avançant de moins de 8 m. Surtout pas seconde par seconde :
+   certaines montres (Suunto) arrondissent la distance au mètre, donc elle stagne souvent 1 s sans arrêt. Renvoie [[mètre, durée]…] */
+function stopsOf(P,W=20,R=8){
+  const out=[],n=P.length;let i=0;
+  while(i<n-1){
+    let j=i;while(j+1<n&&P[j+1].D-P[i].D<=R)j++;
+    if(j>i&&P[j].t-P[i].t>=W){let a=i,b=j;while(a<b&&P[a+1].D>P[a].D)a++;while(b>a&&P[b].D>P[b-1].D)b--;if(b>a)out.push([P[a].D,P[b].t-P[a].t]);i=j;continue}
+    const dt=P[i+1].t-P[i].t;if(dt>=W&&(P[i+1].D-P[i].D)/dt<.5)out.push([P[i].D,dt]); /* montre en pause, repartie plus loin */
+    i++;
+  }
+  return out;
+}
 /* rééchantillonnage tous les « step » mètres : heure d'arrivée, altitude, FC, temps à l'arrêt */
 function buildReal(raw){
   let pts=raw.filter(r=>isFinite(r.t)).sort((a,b)=>a.t-b.t);
@@ -1917,12 +1929,12 @@ function buildReal(raw){
   for(let i=1;i<pts.length&&k<n;i++){const a=pts[i-1],b=pts[i];while(k<n&&k*step<=b.D){const x=k*step,f=b.D>a.D?clamp((x-a.D)/(b.D-a.D),0,1):0;t[k]=a.t+(b.t-a.t)*f-t0;e[k]=a.e+(b.e-a.e)*f;hr[k]=b.hr??a.hr??0;k++}}
   for(;k<n;k++){t[k]=pts.at(-1).t-t0;e[k]=pts.at(-1).e}
   t[0]=0;
-  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dt=b.t-a.t;if(dt>0&&(b.D-a.D)/dt<0.5)st[Math.min(n-1,Math.floor(a.D/step))]+=dt}
+  stopsOf(pts).forEach(([m,s])=>{st[Math.min(n-1,Math.floor(m/step))]+=s});
   const sm=e.map((_,i)=>{let s=0,c=0;for(let q=Math.max(0,i-2);q<=Math.min(n-1,i+2);q++){s+=e[q];c++}return s/c});
-  return{step,L,t:t.map(Math.round),e:sm.map(Math.round),hr:hr.map(x=>Math.round(x||0)),st:st.map(Math.round),t0,end:Math.round(pts.at(-1).t-t0)};
+  return{v:2,step,L,t:t.map(Math.round),e:sm.map(Math.round),hr:hr.map(x=>Math.round(x||0)),st:st.map(Math.round),t0,end:Math.round(pts.at(-1).t-t0)};
 }
-function encReal(a){let pt=0,pe=0;return['R1',a.step,Math.round(a.L),a.t0,a.end,a.t.map(v=>{const x=v-pt;pt=v;return x}).join(','),a.e.map(v=>{const x=v-pe;pe=v;return x}).join(','),a.hr.some(Boolean)?a.hr.join(','):'',a.st.map((v,i)=>v?i+':'+v:'').filter(Boolean).join(',')].join(';')}
-function decReal(s){if(!s||!s.startsWith('R1;'))return null;const [,step,L,t0,end,T,E,H,ST]=s.split(';');let a=0,b=0;const t=T.split(',').map(x=>a+=+x),e=E.split(',').map(x=>b+=+x);const st=new Array(t.length).fill(0);(ST?ST.split(','):[]).forEach(x=>{const [i,v]=x.split(':');st[+i]=+v});return{step:+step,L:+L,t0:+t0,end:+end,t,e,hr:H?H.split(',').map(Number):t.map(()=>0),st}}
+function encReal(a){let pt=0,pe=0;return['R'+(a.v||1),a.step,Math.round(a.L),a.t0,a.end,a.t.map(v=>{const x=v-pt;pt=v;return x}).join(','),a.e.map(v=>{const x=v-pe;pe=v;return x}).join(','),a.hr.some(Boolean)?a.hr.join(','):'',a.st.map((v,i)=>v?i+':'+v:'').filter(Boolean).join(',')].join(';')}
+function decReal(s){if(!s||!/^R[12];/.test(s))return null;const [ver,step,L,t0,end,T,E,H,ST]=s.split(';');let a=0,b=0;const t=T.split(',').map(x=>a+=+x),e=E.split(',').map(x=>b+=+x);const st=new Array(t.length).fill(0);(ST?ST.split(','):[]).forEach(x=>{const [i,v]=x.split(':');st[+i]=+v});return{v:+ver[1],step:+step,L:+L,t0:+t0,end:+end,t,e,hr:H?H.split(',').map(Number):t.map(()=>0),st}}
 const rIdx=(a,m)=>clamp(m/a.step,0,a.t.length-1);
 function rAt(a,m){const x=rIdx(a,m),k=Math.floor(x),f=x-k;return k>=a.t.length-1?a.t.at(-1):a.t[k]+(a.t[k+1]-a.t[k])*f}
 function rStop(a,ma,mb){let s=0;for(let k=0;k<a.st.length;k++){const x=k*a.step;if(a.st[k]&&x>=ma-150&&x<mb-150)s+=a.st[k]}return s}
@@ -1959,7 +1971,7 @@ function importAct(file,buf){
   const a=buildReal(raw),p=plan();
   S.reals[p.id]=a;const d=new Date(a.t0*1000);
   const Lp=times(p,'m').dist*1000;
-  p.real={T:a.t.at(-1),name:file.name.replace(/\.(fit|gpx)$/i,''),src:isFit?'FIT':'GPX',date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,start:`${pad(d.getHours())}:${pad(d.getMinutes())}`,L:Math.round(a.L),map:Lp>0&&Math.abs(a.L/Lp-1)>.15?'km':'prop',hasHr:a.hr.some(Boolean)};
+  p.real={v:a.v,T:a.t.at(-1),name:file.name.replace(/\.(fit|gpx)$/i,''),src:isFit?'FIT':'GPX',date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,start:`${pad(d.getHours())}:${pad(d.getMinutes())}`,L:Math.round(a.L),map:Lp>0&&Math.abs(a.L/Lp-1)>.15?'km':'prop',hasHr:a.hr.some(Boolean)};
   save('tracks/real:'+p.id,encReal(a),0);touch(p);render();
   toast(`${isFit?'FIT':'GPX'} importé : ${nf(a.L/1000,1)} km en ${hm(a.t.at(-1))}`);
 }
@@ -1989,7 +2001,7 @@ ${won.length?`<h4 class="rsub">Sections où tu as gagné le plus</h4><ul class="
 ${realBtns()}</section>`;
   const tog=`<div class="rtools"><div class="seg" role="group" aria-label="Comparer à">${SCK.map(k=>`<button data-rcmp="${k}" aria-pressed="${cmp===k}">vs ${SC[k]}</button>`).join('')}</div>${p.mode==='precis'&&c.legs.length>c.secs.length&&c.secs.length>1?`<div class="seg" role="group" aria-label="Découpage"><button data-rview="secs" aria-pressed="${S.rview!=='legs'}">Points de passage</button><button data-rview="legs" aria-pressed="${S.rview==='legs'}">Micro-sections</button></div>`:''}</div>`;
   const list=p.mode==='precis'&&(S.rview==='legs'||c.secs.length<2)&&c.legs.length>1?legRows(p,c,ci):secRows(p,c,ci);
-  return `<div class="glay rlay"><div class="side">${side}</div><div><section class="card">${deltaChart(p,c)}</section>${tog}${list}</div></div>`;
+  return `${a.v<2?'<p class="banner">Temps d’arrêt surestimés : cette activité a été importée avec l’ancien calcul. Touche « Remplacer l’activité » et choisis le même fichier.</p>':''}<div class="glay rlay"><div class="side">${side}</div><div><section class="card">${deltaChart(p,c)}</section>${tog}${list}</div></div>`;
 }
 function realBtns(){return `<div class="fbtn" style="margin-top:14px"><button class="btn" data-a="actImport">Remplacer l’activité</button><button class="btn" data-a="actRemove">Retirer</button></div>`}
 function secRows(p,c,ci){

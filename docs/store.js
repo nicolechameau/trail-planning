@@ -191,6 +191,7 @@ const Store = (() => {
       if (!conf || !navigator.onLine) throw new ApiError('net', 'Trace pas encore sur le téléphone');
       return (await api('getTrack', [id])).data;
     },
+    async tracks() { return (await tx(['tracks'], 'readonly', entries)).filter(([p]) => !p.startsWith('tracks/real:')).map(([p, v]) => [p.slice(7), v.s]); },
     async setConf(c) { conf = c; err = null; await tx(['meta'], 'readwrite', m => { m.put(c, 'conf'); }); L.change(); },
     conf: () => conf,
     status: () => ({conf: !!conf, queued, running, err, last}),

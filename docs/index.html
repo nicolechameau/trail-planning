@@ -281,7 +281,7 @@ input[type=range]{width:100%;accent-color:var(--neo);min-height:44px}
 .fform .wide{grid-column:1/-1}
 .fbtn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px)}
-#toast[hidden]{display:none}
+#toast{width:max-content}#toast button{flex:none}#toast[hidden]{display:none}
 #toast button{border:0;background:#19f08e;color:#0b0a12;border-radius:10px;padding:6px 14px;min-height:40px;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -754,7 +754,6 @@ input[type=range]{accent-color:var(--sig)}
 </style>
 <style>
 /* v15 : nutrition par section, nutrition réelle, programme */
-.nmode{max-width:320px;margin:0 0 14px}
 .nsl,.nrl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .nsr,.nrs-h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink)}
 .nsr:hover,.nrs-h:hover{border-color:var(--mute)}
@@ -839,7 +838,6 @@ input[type=range]{accent-color:var(--sig)}
 .edbar.on{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 14%,var(--bg))}
 .edb-a{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){.edbar{position:sticky;top:var(--tabh,0px);z-index:6}}
-.nsum{margin-bottom:16px}
 .rvn{white-space:pre-wrap;color:var(--mute);font-size:14px}
 .ps-hv{display:flex;align-items:baseline;gap:12px}
 .ps-tv{font-family:var(--hd);font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;min-width:64px}
@@ -863,14 +861,12 @@ input[type=range]{accent-color:var(--sig)}
 .nst-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;margin-bottom:8px}
 .nst-h h3{margin:0;font-size:20px;line-height:1.2}
 .nst-h small{grid-column:1/-1;color:var(--mute);font-size:13px}
-.nst.tot{border-top:3px solid var(--sig)}
 .ghc{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ghc small{color:var(--mute);font-weight:500}
 .ghc.w{color:var(--ale)}
 .vl,.el{list-style:none;margin:0;padding:0}
 .vl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .vl li:first-child{border-top:0}
-.nst.tot .vl li{grid-template-columns:minmax(0,1fr) auto}
 .vl .nm,.el .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vl b{font-variant-numeric:tabular-nums}
 .stc{display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:var(--ink);line-height:1.4}
@@ -882,13 +878,8 @@ button.stc{cursor:pointer;min-height:32px}
 .pk{margin:0 0 6px;font-size:13px;color:var(--sig)}
 .r1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .r1:first-child{border-top:0}
-.nscs{max-width:440px;margin:0 0 10px}
 .npick .prof{cursor:pointer}
 .nchips{margin:10px 0 12px}
-.effs{margin:0 0 10px}
-.effs button{min-height:36px;font-size:13px}
-.q3s{margin:0 0 8px}
-.q3s .big b{font-size:22px}
 .nse{margin:0}
 .ctx{position:fixed;z-index:30;max-height:60vh;overflow:auto}
 .ctx button[aria-checked=true]{color:var(--sig)}
@@ -902,6 +893,16 @@ button.stc{cursor:pointer;min-height:32px}
 <style>
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .banner .btn{margin-top:8px;display:block}
+.nhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 12px}
+.seg.mini button{min-height:36px;padding:4px 11px;font-size:13px}
+.nsrc{margin:0 0 10px;font-size:13px}
+.nchips{position:relative}
+.efb{align-self:start;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;padding:4px 0}
+button.efb{min-height:36px;padding:4px 10px;border:1px solid var(--mute);border-radius:4px;background:var(--raise);color:var(--ink)}
+.efb i{font-style:normal;color:var(--mute)}
+.nse .nst-h small b{color:var(--ink)}
+.nse .vl li{grid-template-columns:minmax(0,1fr) auto auto}
+.prv{color:var(--amb);font-size:12px;font-weight:600;white-space:nowrap}
 .syc .fld{margin-bottom:10px}.syc details{margin-bottom:12px}.syc summary{min-height:32px;cursor:pointer}
 </style>
 <script src="store.js"></script>
@@ -913,10 +914,10 @@ const app=$('#app');
 const K=['kcal','c','p','f','w'];
 const LBL={kcal:['Calories','kcal'],c:['Glucides','g'],p:['Protéines','g'],f:['Lipides','g'],w:['Eau','ml']};
 const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
-const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFS=['leger','modere','fort'];
+const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFL={leger:'Effort léger',modere:'Effort modéré',fort:'Effort fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='19.2 · 23 déc. 2026';
+const APPV='20 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -1006,18 +1007,28 @@ function legs(p){
   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const dist=b.km!=null&&a.km!=null?b.km-a.km:null;L.push({w:i,km:b.km,kmA:a.km,dist,dp:+b.dp||0,dm:+b.dm||0,net:false,tech:b.tech||0,fat:b.fat,ov:b.ov,h:b.h,ref:b})}
   return L;
 }
-function baseT(l,P){
-  if(l.net)return l.dist*P*ratio(l.g);
-  const G=(l.dp+l.dm)/l.dist;if(G<0.5)return l.dist*P;
-  return P*((l.dp/G)*ratio(G)+(l.dm/G)*ratio(-G));
+/* distance équivalente à plat (km) d'un tronçon : ne jamais raisonner sur la pente moyenne d'une longue section, montées et descentes s'y annulent */
+const EQW=200; /* m, même pas que l'analyse Strava qui donne la courbe */
+function eqKm(p,l){
+  const tr=trkOf(p);
+  if(tr&&l.kmA!=null){ /* trace GPX : découpage masqué */
+    const cv=JSON.stringify(cfg().curve);if(tr.eq?.cv!==cv)tr.eq={cv,m:{}};
+    return tr.eq.m[l.kmA+'|'+l.km]??=(()=>{const a=l.kmA*1000,D=l.dist*1000,n=Math.max(1,Math.round(D/EQW)),w=D/n;let s=0,e0=altM(tr,a);for(let i=1;i<=n;i++){const e1=altM(tr,a+i*w);s+=w/1000*ratio((e1-e0)/w*1000);e0=e1}return s})();
+  }
+  if(l.net)return l.dist*ratio(l.g);
+  const G=(l.dp+l.dm)/l.dist;if(G<0.5)return l.dist;
+  /* pas de trace : D+ et D− répartis sur des pentes réalistes, plus raides quand le parcours est plus montagneux ; le reste est plat */
+  const g=Math.max(G,60+.8*G),up=l.dp/g,dn=l.dm/g;
+  return up*ratio(g)+dn*ratio(-g)+Math.max(0,l.dist-up-dn);
 }
+function altM(t,m){const x=clamp(m/t.s,0,t.e.length-1),k=Math.floor(x);return k>=t.e.length-1?t.e.at(-1):t.e[k]+(t.e[k+1]-t.e[k])*(x-k)}
 const memo=new Map();
 function times(p,k){
-  const key=p.id+k;const sig=JSON.stringify([p.mode,p.pts.map(x=>[x.km,x.dp,x.dm,x.tech,x.fat,x.ov,x.h,x.pause,x.type]),p.segs,p.alt0,p.sc,S.cfg]);const m=memo.get(key);if(m&&m.sig===sig)return m.r;
+  const key=p.id+k;const sig=JSON.stringify([p.mode,p.pts.map(x=>[x.km,x.dp,x.dm,x.tech,x.fat,x.ov,x.h,x.pause,x.type]),p.segs,p.alt0,p.sc,S.cfg,trkOf(p)?.L]);const m=memo.get(key);if(m&&m.sig===sig)return m.r;
   const C=cfg(),P=scP(p,k),L=legs(p),tk=C.tech/100,n=p.pts.length;
   const lastOf={};L.forEach((l,i)=>lastOf[l.w]=i);
   const pauseAfter=i=>{const l=L[i];return lastOf[l.w]===i&&l.w<n-1?(+p.pts[l.w].pause||0)*60:0};
-  const base=L.map(l=>l.dist>0?baseT(l,P.p):(+l.h||0)*3600);
+  const base=L.map(l=>l.dist>0?eqKm(p,l)*P.p:(+l.h||0)*3600);
   let T=base.reduce((a,b)=>a+b,0),out=[],est=[],F=[];
   for(let it=0;it<5;it++){
     const Fend=P.f??Math.min(150,C.fatigue*Math.max(0,T/3600-1));let el=0;out=[];est=[];F=[];
@@ -1064,8 +1075,10 @@ app.addEventListener('focusout',()=>{if(later){later=false;setTimeout(rr,0)}});
 function render(){
   const v=S.view==='plan'&&!plan()?'plans':S.view;
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='plan'?'plans':v)?'page':'false'));
+  const cx=app.querySelector('.nchips')?.scrollLeft;if(v!=='plan'||S.tab!=='nutri')app.style.minHeight='';
   app.innerHTML=`<div id="banner">${banner()}</div>`+(v==='plan'?vPlan():v==='foods'?vFoods():v==='gear'?vGearDb():v==='cfg'?vCfg():vPlans());
   if(v==='foods')filterFoods();
+  const nc=app.querySelector('.nchips'),nb=nc?.querySelector('[aria-pressed=true]');if(nc){nc.scrollLeft=cx||0;if(nb.offsetLeft<nc.scrollLeft+8||nb.offsetLeft+nb.offsetWidth>nc.scrollLeft+nc.clientWidth-8)nc.scrollLeft=nb.offsetLeft-60}
   if(v==='gear')gdFilter();
   if(v==='plan'&&S.tab==='temps')paintLeg(S.selLeg);
   if(v==='plan'){const tb=app.querySelector('.tabs');if(tb)app.style.setProperty('--tabh',tb.offsetHeight+'px');needTrack();needReal();['.chips','.tabs'].forEach(q=>{const box=app.querySelector(q),btn=box?.querySelector('[aria-selected=true]');if(btn&&(btn.offsetLeft<box.scrollLeft||btn.offsetLeft+btn.offsetWidth>box.scrollLeft+box.clientWidth))box.scrollLeft=btn.offsetLeft-16})}
@@ -1345,103 +1358,61 @@ function recap(p,i){
   return{site:agg(site),take:agg(take),own,to:z,warn};
 }
 const fname=f=>esc(S.foods[f]?.name||'Aliment supprimé');
+const prevu=(plan,it)=>{const q=plan.find(x=>x.f===it.f)?.q||0;return Math.abs(q-(+it.q||0))<.005?'':`prévu ${nf(q,2)}`};
 function itemRow(it,j,i,k,p){
   const q=+it.q||0,li=`${i}:${k}`,nm=fname(it.f);
-  const st=k==='eat'?(()=>{const w=itemWarn(p,i,it);return `<button class="stc ${it.m||'run'} ${w?'w':''}" data-stm="${i}:${j}" aria-haspopup="menu" title="${w?esc(w):'Changer'}">${w?'⚠ ':''}${esc(stLabel(p,i,it))}</button>`})():'';
+  const st=k==='eat'?(()=>{const w=itemWarn(p,i,it);return `<button class="stc ${it.m||'run'} ${w?'w':''}" data-stm="${i}:${j}" aria-haspopup="menu" title="${w?esc(w):'Changer'}">${w?'⚠ ':''}${esc(stLabel(p,i,it))}</button>`})():`<span class="prv">${prevu(agg(p.pts[i].eat),it)}</span>`;
   return `<li class="r1"><span class="nm">${nm}</span>${st}<div class="step sm"><button data-q="-1" data-i="${j}" data-li="${li}" aria-label="Retirer ${nm}">−</button><input class="q" data-qi="${j}" data-li="${li}" inputmode="decimal" value="${inv(q)}" aria-label="Quantité ${nm}"><button data-q="1" data-i="${j}" data-li="${li}" aria-label="Ajouter ${nm}">+</button></div></li>`;
 }
 const secName=(p,i)=>`${esc(p.pts[i].name)} → ${esc(p.pts[i+1].name)}`;
-function secMeta(p,i,k){const M=times(p,k),A=p.pts[i],B=p.pts[i+1],lg=M.L.filter(l=>l.w===i+1),dp=lg.reduce((s,l)=>s+(l.net?Math.max(0,(l.g||0)*l.dist):(l.dp||0)),0),dk=(B.km??0)-(A.km??0);return [dk>0?nf(dk,1)+' km':'',dp>=1?'+'+nf(dp)+' m':'',hm(nsecH(p,{a:i,b:i+1},k)*3600)].filter(Boolean).join(' · ')}
-const ghChip=r=>`<span class="ghc ${r.chk.c?'':'w'}">${nf(r.h?r.E.c/r.h:0)}<small> / ${nf(r.h?r.N.c/r.h:0)} g/h</small></span>`;
-const q3=R=>`<div class="big3 q3s">${[['c','Glucides','g/h'],['kcal','Calories','kcal/h'],['w','Eau','ml/h']].map(([k,l,u])=>`<div class="big ${R.chk[k]?'':'w'}"><span>${l}</span><b>${nf(R.h?R.E[k]/R.h:0)}</b><small>${u} · obj. ${nf(R.h?R.N[k]/R.h:0)}</small></div>`).join('')}</div>`;
-/* total : tous les aliments, avec les totaux */
-function totalCard(p){
-  const R=nutri(p,S.sc,-1),all=agg(p.pts.flatMap(x=>x.eat||[]));
-  return `<section class="card nst tot"><div class="nst-h"><h3>Total</h3><small>${hm(R.h*3600)} · ${nf(R.E.c)} g gluc. · ${nf(R.E.kcal)} kcal · ${nf(R.E.w)} ml</small></div>${q3(R)}${all.length?`<ul class="vl">${all.map(it=>`<li><span class="nm">${fname(it.f)}</span><b>× ${nf(it.q,2)}</b></li>`).join('')}</ul>`:'<p class="note">Rien de prévu.</p>'}</section>`;
+function secMeta(p,a,b,h){const M=times(p,S.sc),A=p.pts[a].km??(a?null:0),B=p.pts[b].km,dp=M.L.filter(l=>l.w>a&&l.w<=b).reduce((s,l)=>s+(l.net?Math.max(0,(l.g||0)*l.dist):(l.dp||0)),0);return [A!=null&&B!=null?`<b>km ${nf(A,1)} → ${nf(B,1)}</b>`:'',A!=null&&B>A?nf(B-A,1)+' km':'',dp>=1?'+'+nf(dp)+' m':'',hm(h*3600)].filter(Boolean).join(' · ')}
+/* une seule vue, toujours modifiable, pour le prévu et le réel : profil, sections, bilan à gauche, aliments à droite */
+function vNutri(p){
+  const real=S.nm==='real',k=real?'ate':'eat',hs=real?realHours(p):null,n=p.pts.length-1;
+  if(n===1)S.ns=0;if(S.ns>=n)S.ns=n-1;const si=S.ns;
+  const seg=(l,b)=>`<div class="seg mini" role="group" aria-label="${l}">${b}</div>`;
+  const head=`<div class="nhead">${seg('Nutrition prévue ou réelle',`<button data-nm="plan" aria-pressed="${!real}">Prévu</button><button data-nm="real" aria-pressed="${real}">Réel</button>`)}${!hs&&times(p,'m').dist>0?seg('Scénario',SCK.map(x=>`<button data-sc="${x}" aria-pressed="${S.sc===x}">${SC[x]}</button>`).join('')):''}</div>`;
+  const pr=profile(p,{hl:si>=0?[p.pts[si].km,p.pts[si+1].km]:null,cls:'sm'}),prof=pr&&!pr.startsWith('<p')?`<div class="card nprof npick">${pr}</div>`:'';
+  const chips=n>1?`<div class="fchips nchips" role="group" aria-label="Sections"><button data-ns="-1" aria-pressed="${si<0}">Total</button>${p.pts.slice(1).map((x,i)=>`<button data-ns="${i}" aria-pressed="${si===i}">${i+1} · ${esc(x.name)}</button>`).join('')}</div>`:'';
+  const src=real?`<p class="note nsrc">${hs?'Durées de ton activité importée.':'Durées prévues : importe ton activité dans l’onglet Réel pour utiliser les vraies.'} Pré-rempli avec le prévu, corrige ce qui a changé.</p>`:'';
+  const R=nutri(p,S.sc,si,real?'real':'plan',hs);
+  return head+src+prof+chips+`<div class="pgrid nsd"><section class="bilan" aria-label="Bilan">${bilan(R)}</section><section class="card nse">${si<0?nTotal(p,real,R):nSec(p,si,k,R)}</section></div>`;
 }
-/* une section en lecture : ce que tu manges, d'où ça vient */
-function secCard(p,i){
-  const r=nutri(p,S.sc,i),x=p.pts[i],L=x.eat||[],rc=recap(p,i);
-  const pick=rc.take.length?`<p class="pk">À prendre à ${esc(x.name)} : ${rc.take.map(it=>`${fname(it.f)} × ${nf(it.q,2)}`).join(', ')}</p>`:'';
-  return `<section class="card nst"><div class="nst-h"><h3>${secName(p,i)}</h3>${ghChip(r)}<small>${secMeta(p,i,S.sc)}</small></div>${pick}${L.length?`<ul class="vl">${L.map(it=>{const w=itemWarn(p,i,it);return `<li><span class="nm">${fname(it.f)}</span><b>× ${nf(it.q,2)}</b><span class="stc ${it.m||'run'} ${w?'w':''}" ${w?`title="${esc(w)}"`:''}>${w?'⚠ ':''}${esc(stLabel(p,i,it))}</span></li>`}).join('')}</ul>`:'<p class="note">Rien de prévu.</p>'}</section>`;
+/* total : tous les aliments ; en réel, aussi ceux prévus mais pas pris */
+function nTotal(p,real,R){
+  const plan=agg(p.pts.flatMap(x=>x.eat||[])),all=real?agg(p.pts.slice(0,-1).flatMap(realList)):plan;
+  if(real)plan.forEach(it=>{if(!all.some(x=>x.f===it.f))all.push({f:it.f,q:0})});
+  return `<div class="nst-h"><h3>Total</h3><small>${secMeta(p,0,p.pts.length-1,R.h)}</small></div>${all.length?`<ul class="vl">${all.map(it=>`<li><span class="nm">${fname(it.f)}</span><span class="prv">${real?prevu(plan,it):''}</span><b>× ${nf(it.q,2)}</b></li>`).join('')}</ul>`:'<p class="note">Rien de prévu : choisis une section pour ajouter des aliments.</p>'}`;
 }
-function vNView(p){const n=p.pts.length-1;return totalCard(p)+Array.from({length:n},(_,i)=>secCard(p,i)).join('')}
-function vNPlan(p){
-  const all=nsecs(p),n=all.length;if(n===1)S.ns=0;if(S.ns>=n)S.ns=n-1;const si=S.ns;
-  const scs=times(p,'m').dist>0?`<div class="seg nscs" role="group" aria-label="Scénario">${SCK.map(k=>`<button data-sc="${k}" aria-pressed="${S.sc===k}">${SC[k]}<small>${hm(times(p,k).T)}</small></button>`).join('')}</div>`:'';
-  const hl=si>=0?[p.pts[si].km,p.pts[si+1].km]:null,pr=profile(p,{hl,cls:'sm'}),prof=pr&&!pr.startsWith('<p')?`<div class="card nprof npick">${pr}</div>`:'';
-  const chips=`<div class="fchips nchips" role="group" aria-label="Sections">${n>1?`<button data-ns="-1" aria-pressed="${si<0}">Total</button>`:''}${all.map((ns,i)=>`<button data-ns="${i}" aria-pressed="${si===i}">${i+1} · ${esc(p.pts[i+1].name)}</button>`).join('')}</div>`;
-  if(si<0)return scs+prof+chips+totalCard(p);
-  const R=nutri(p,S.sc,si),x=p.pts[si],list=x.eat||[];
-  const eff=`<div class="seg effs">${EFFS.map(e=>`<button data-eff="${e}" data-i="${si}" aria-pressed="${(x.effort||'leger')===e}">${EFF[e]}</button>`).join('')}</div>`;
-  const ed=`<div class="nst-h"><h3>${secName(p,si)}</h3><small>${secMeta(p,si,S.sc)}</small></div>${eff}${q3(R)}
-${list.length?`<ul class="el">${list.map((it,j)=>itemRow(it,j,si,'eat',p)).join('')}</ul>`:''}
-<div class="fbtn" style="margin-top:8px"><button class="btn" data-pick="${si}:eat">+ Ajouter</button>${si>0&&(p.pts[si-1].eat||[]).length?`<button class="btn" data-a="copyPrev" data-i="${si}">Reprendre la précédente</button>`:''}</div>
-<label class="fld" style="margin-top:14px"><span>Notes · ${esc(x.name)}</span><textarea data-b="pts.${si}.notes" data-t="txt" rows="2">${esc(x.notes||'')}</textarea></label>`;
-  return scs+prof+chips+`<div class="pgrid nsd"><section class="bilan" aria-label="Bilan">${bilan(R,x)}</section><section class="card nse">${ed}</section></div>`;
+function nSec(p,i,k,R){
+  const x=p.pts[i],real=k==='ate',list=real?realList(x):x.eat||[],ef=x.effort||'leger';
+  const mod=real&&x.ate!=null&&JSON.stringify(agg(x.ate).sort((a,b)=>a.f<b.f?-1:1))!==JSON.stringify(agg(x.eat).sort((a,b)=>a.f<b.f?-1:1));
+  const eff=real?`<span class="efb">${EFFL[ef]}</span>`:`<button class="efb" data-efm="${i}" aria-haspopup="menu">${EFFL[ef]} <i aria-hidden="true">▾</i></button>`;
+  const b2=real?(mod?`<button class="btn" data-a="ateReset" data-i="${i}">Revenir au prévu</button>`:''):i>0&&(p.pts[i-1].eat||[]).length?`<button class="btn" data-a="copyPrev" data-i="${i}">Reprendre la précédente</button>`:'';
+  return `<div class="nst-h"><h3>${secName(p,i)}</h3>${eff}<small>${secMeta(p,i,i+1,R.h)}</small></div>
+${list.length?`<ul class="el">${list.map((it,j)=>itemRow(it,j,i,k,p)).join('')}</ul>`:`<p class="note">${real?'Rien pris sur cette section.':'Rien de prévu.'}</p>`}
+<div class="fbtn" style="margin-top:8px"><button class="btn" data-pick="${i}:${k}">+ Ajouter</button>${b2}</div>
+${real?'':`<label class="fld" style="margin-top:14px"><span>Notes · ${esc(x.name)}</span><textarea data-b="pts.${i}.notes" data-t="txt" rows="2">${esc(x.notes||'')}</textarea></label>`}`;
 }
+/* changer de section sans bouger la page, même si la nouvelle section est plus courte */
+function setNs(i){S.ns=i;const y=scrollY;render();app.style.minHeight=Math.ceil(y+innerHeight-app.getBoundingClientRect().top-scrollY)+'px';scrollTo(0,y)}
 /* petit menu du statut */
 function openStm(btn){
   const p=plan(),[i,j]=btn.dataset.stm.split(':').map(Number),it=p.pts[i].eat[j];if(!it)return;
-  let m=$('#ctx');if(!m){m=document.createElement('div');m.id='ctx';m.className='pmenu ctx';m.setAttribute('role','menu');document.body.appendChild(m)}
   const cur=(it.m||'run')==='carry'?'c'+atOf(i,it):(it.m||'run');
   const opts=[['run','Dans le sac'],['site','Sur place à '+p.pts[i].name]];
   for(let k=i;k>=0;k--){const t=p.pts[k].type;if(k>0&&t==='none')continue;opts.push(['c'+k,'Pris à '+p.pts[k].name+(k<i?' ('+(i-k)+' section'+(i-k>1?'s':'')+' avant)':'')])}
-  m.innerHTML=opts.map(([v,l])=>`<button role="menuitemradio" aria-checked="${v===cur}" data-sts="${i}:${j}:${v}">${v===cur?'✓ ':''}${esc(l)}</button>`).join('');
+  showCtx(btn,opts.map(([v,l])=>`<button role="menuitemradio" aria-checked="${v===cur}" data-sts="${i}:${j}:${v}">${v===cur?'✓ ':''}${esc(l)}</button>`).join(''));
+}
+function openEfm(btn){const i=+btn.dataset.efm,cur=plan().pts[i].effort||'leger';showCtx(btn,EFFS.map(e=>`<button role="menuitemradio" aria-checked="${e===cur}" data-eff="${e}" data-i="${i}">${e===cur?'✓ ':''}${EFFL[e]} <small>${esc(EFFZ[e])}</small></button>`).join(''))}
+function showCtx(btn,html){
+  let m=$('#ctx');if(!m){m=document.createElement('div');m.id='ctx';m.className='pmenu ctx';m.setAttribute('role','menu');document.body.appendChild(m)}
+  m.innerHTML=html;
   m.hidden=false;const r=btn.getBoundingClientRect(),w=Math.min(280,innerWidth-16);m.style.width=w+'px';
   m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';const h=m.offsetHeight;m.style.top=(r.bottom+6+h>innerHeight?Math.max(8,r.top-6-h):r.bottom+6)+'px';
   m.querySelector('[aria-checked=true]')?.focus();
 }
 const closeStm=()=>{const m=$('#ctx');if(m)m.hidden=true};
-function vNutri(p){
-  const real=S.nm==='real';
-  const seg=`<div class="seg nmode" role="group" aria-label="Nutrition prévue ou réelle"><button data-nm="plan" aria-pressed="${!real}">Prévu</button><button data-nm="real" aria-pressed="${real}">Réel</button></div>`;
-  if(real)return seg+vNReal(p);
-  const has=p.pts.some(x=>(x.eat||[]).length),on=isEd('nutri',!has);
-  if(on)return seg+edBar('nutri',true,'Préparer la nutrition','')+vNPlan(p);
-  const R=nutri(p,S.sc,-1);
-  const sum0=`<div class="big3 nsum">${[['c','Glucides','g/h'],['kcal','Calories','kcal/h'],['w','Eau','ml/h']].map(([k,l,u])=>`<div class="big ${R.chk[k]?'':'w'}"><span>${l}</span><b>${nf(R.h?R.E[k]/R.h:0)}</b><small>${u} · obj. ${nf(R.h?R.N[k]/R.h:0)}</small></div>`).join('')}</div>`;
-  return seg+edBar('nutri',false,'Nutrition',`${R.bad?R.bad+' alerte'+(R.bad>1?'s':''):'Besoins couverts'} · ${SC[S.sc].toLowerCase()}`)+vNView(p);
-}
-
-/* ---- Nutrition réelle ---- */
-function nRisk(r,C,N){const o=[];if(!r.h)return o;const ph=k=>r.E[k]/r.h;
-  if(ph('fr')>C.fmax)o.push(`fructose ${nf(ph('fr'))} g/h`);if(ph('g')>C.gmax)o.push(`glucose ${nf(ph('g'))} g/h`);
-  if(N&&ph('f')>N.f/r.h+.5)o.push(`lipides ${nf(ph('f'),1)} g/h`);if(N&&N.c>0&&r.E.c<N.c*.7)o.push('peu de glucides');return o}
-function vNReal(p){
-  const all=nsecs(p),n=all.length,C=cfg(),hs=realHours(p),src=hs?'durées de ton activité importée':'durées prévues ('+SC[S.sc].toLowerCase()+')';
-  const rows=all.map((ns,i)=>{const pl=nutri(p,S.sc,i,'plan',hs),re=nutri(p,S.sc,i,'real',hs);return{i,pl,re,risk:nRisk(re,C,re.N),mod:p.pts[i].ate!=null}});
-  const T=nutri(p,S.sc,-1,'real',hs),P=nutri(p,S.sc,-1,'plan',hs);
-  const d=(a,b,u)=>{const x=Math.round(a-b);return `<small class="${x<0?'neg':x>0?'pos':''}">${x>0?'+':''}${nf(x)} ${u} vs prévu</small>`};
-  const sumc=`<div class="big3 nrsum">${[['c','Glucides','g'],['kcal','Calories','kcal'],['w','Eau','ml']].map(([k,l,u])=>`<div class="big"><span>${l}</span><b>${nf(T.E[k])}</b><small>${u} · ${nf(T.h?T.E[k]/T.h:0)} ${u}/h</small>${d(T.E[k],P.E[k],u)}</div>`).join('')}</div>`;
-  const risky=rows.filter(r=>r.risk.length);
-  const chart=nChart(p,rows,C);
-  const on=isEd('nreal',false);
-  const list=rows.map(({i,pl,re,risk,mod})=>{const x=p.pts[i],open=on&&S.nro===i,cur=realList(x);
-    if(!on)return `<li class="nrs ${risk.length?'w':''}"><div class="nrs-h"><span class="nsr-t"><b>${secName(p,i)}</b><small>${hm(re.h*3600)} · ${nf(re.E.c)} g gluc. (prévu ${nf(pl.E.c)})${risk.length?' · '+risk.join(', '):''}</small></span><span class="tag ${mod?'go':''}">${mod?'modifié':'= plan'}</span></div></li>`;
-    return `<li class="nrs ${risk.length?'w':''}"><button class="nrs-h" data-nro="${i}" aria-expanded="${open}"><span class="nsr-t"><b>${secName(p,i)}</b><small>${hm(re.h*3600)} · ${nf(re.E.c)} g gluc. (prévu ${nf(pl.E.c)})${risk.length?' · '+risk.join(', '):''}</small></span><span class="tag ${mod?'go':''}">${mod?'modifié':'= plan'}</span></button>
-${open?`<div class="nrs-b">${cur.length?`<ul class="items">${cur.map((it,j)=>itemRow(it,j,i,'ate',p)).join('')}</ul>`:'<p class="note">Rien pris sur cette section.</p>'}<div class="fbtn" style="margin-top:8px"><button class="btn" data-pick="${i}:ate">+ Ajouter</button>${mod?`<button class="btn" data-a="ateReset" data-i="${i}">Revenir au plan</button>`:''}</div></div>`:''}</li>`}).join('');
-  if(on)return edBar('nreal',true,'Saisir ce que tu as pris','Pars du plan et corrige seulement ce qui a changé')+`<ul class="nrl">${list}</ul>`;
-  return edBar('nreal',false,'Nutrition réelle',`Calcul par heure sur les ${src}`)+`${sumc}
-<section class="card"><h3>Glucides par heure</h3>${chart}${risky.length?`<p class="warn" style="margin:10px 0 0">Points à risque : ${risky.map(r=>`${secName(p,r.i)} (${r.risk.join(', ')})`).join(' ; ')}</p>`:'<p class="okt" style="margin:10px 0 0">Aucun point à risque.</p>'}</section>
-<div class="ih"><h3>Prises par section</h3></div><ul class="nrl">${list}</ul>`;
-}
-function nChart(p,rows,C){
-  const T=rows.reduce((s,r)=>s+r.re.h,0);if(!(T>0))return '<p class="note">Pas de durée pour tracer la courbe.</p>';
-  const mob=matchMedia('(max-width:760px)').matches,W=mob?360:900,H=mob?200:250,ml=34,mr=8,mt=10,mb=24,iw=W-ml-mr,ih=H-mt-mb;
-  let mx=40;rows.forEach(r=>{if(r.re.h)mx=Math.max(mx,r.re.E.c/r.re.h,r.pl.E.c/r.pl.h||0,r.re.N.c/r.re.h)});mx=Math.ceil(mx*1.1/20)*20;
-  const X=t=>ml+t/T*iw,Y=v=>mt+ih-Math.min(v,mx)/mx*ih;
-  let t=0;const seg=[];rows.forEach(r=>{seg.push({a:t,b:t+r.re.h,r});t+=r.re.h});
-  const step=f=>seg.map(s=>{const v=s.r.re.h?f(s.r):0;return `M${X(s.a).toFixed(1)},${Y(v).toFixed(1)}H${X(s.b).toFixed(1)}`}).join('');
-  const need=step(r=>r.re.N.c/r.re.h),plan=step(r=>r.pl.E.c/r.re.h),real=step(r=>r.re.E.c/r.re.h),fru=step(r=>r.re.E.fr/r.re.h);
-  const fl=Y(C.fmax);
-  const marks=seg.filter(s=>s.r.risk.length).map(s=>`<circle cx="${X((s.a+s.b)/2).toFixed(1)}" cy="${(mt+6).toFixed(1)}" r="5" class="nk"><title>${s.r.risk.join(', ')}</title></circle>`).join('');
-  const yt=[0,mx/2,mx].map(v=>`<text x="${ml-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${nf(v)}</text><path d="M${ml},${Y(v).toFixed(1)}H${W-mr}" class="gl"/>`).join('');
-  const st=mob?(T>12?6:T>6?3:1):(T>12?4:T>6?2:1),xt=[];for(let h=0;h<=T+1e-6;h+=st)xt.push(`<text x="${X(h).toFixed(1)}" y="${H-6}" text-anchor="middle">${h} h</text>`);
-  return `<svg class="nch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Glucides par heure, réel et prévu">${yt}${xt.join('')}<path d="M${ml},${fl.toFixed(1)}H${W-mr}" class="fmax"/><path d="${need}" class="need"/><path d="${plan}" class="plan"/><path d="${fru}" class="fru"/><path d="${real}" class="real"/>${marks}</svg>
-<div class="lgd"><span><i class="real"></i>Glucides réels</span><span><i class="plan"></i>Prévus</span><span><i class="need"></i>Besoin</span><span><i class="fru"></i>Fructose réel</span><span><i class="fmax"></i>Fructose max (${nf(C.fmax)} g/h)</span></div>`;
-}
-
 /* ---- Ravitos : récapitulatif, modifiable dans Nutrition ---- */
 
 /* ---- migration : les anciennes listes « à emporter » et « sur place » deviennent des listes par section ---- */
@@ -1466,11 +1437,11 @@ function migrateNut(p){
   p.pts.forEach(x=>{delete x.items;delete x.onsite});p.nv=2;
 }
 
-function bilan(R,pt){
+function bilan(R){
   const big=[['c','Glucides','g/h'],['kcal','Calories','kcal/h'],['w','Eau','ml/h']].map(([k,l,u])=>`<div class="big ${R.chk[k]?'':'w'}"><span>${l}</span><b>${nf(R.h?R.E[k]/R.h:0)}</b><small>${u}</small><small>obj. ${nf(R.h?R.N[k]/R.h:0)}</small></div>`).join('');
   const rows=K.map(k=>bar(LBL[k][0]+(k==='f'?' (max)':''),R.E[k],R.N[k],LBL[k][1],R.chk[k],k==='f')).join('');
   const sug=bar('Glucose',R.gh,R.C.gmax,'g/h',R.chk.g,true,'max ')+bar('Fructose',R.fh,R.C.fmax,'g/h',R.chk.fr,true,'max ');
-  return `<div class="bh"><h3>Bilan</h3><small>${nf(R.h,2)} h${pt?' · '+EFF[pt.effort||'leger']:''}</small></div><div class="big3">${big}</div>${rows}<h4>Sucres par heure</h4>${sug}`;
+  return `<div class="bh"><h3>Bilan</h3><small>${hm(R.h*3600)}</small></div><div class="big3">${big}</div>${rows}<h4>Sucres par heure</h4>${sug}`;
 }
 function bar(l,e,n,u,ok,cap,pre=''){
   const sc=Math.max(e,n)*1.12||1,d=Math.round(e-n);
@@ -1626,7 +1597,7 @@ function vCfg(){
   const tbl=`<div class="scroll"><table class="cfg"><thead><tr><th></th>${EFFS.map(e=>`<th>${EFF[e]}<small>${EFFZ[e]}</small></th>`).join('')}</tr></thead><tbody>${K.map(k=>`<tr><th>${LBL[k][0]}${k==='f'?' (max)':''}<small>${LBL[k][1]} / h</small></th>${EFFS.map(e=>`<td><input id="c-${e}-${k}" data-ce="${e}" data-ck="${k}" inputmode="decimal" value="${inv(C[e][k],4)}" aria-label="${LBL[k][0]} ${EFF[e]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const curve=C.curve.slice().sort((a,b)=>a[0]-b[0]);
   return `<div class="vh"><h2>Réglages</h2></div>${syncCard()}${stravaCard(C)}<div class="cfgg"><div>
-<h3 class="sub" style="margin-top:0">Modèle d’allure</h3><p class="note" style="margin-top:0">Temps d’une section = distance × allure selon la pente × (1 + technicité) × (1 + dégradation). Valeurs de départ reprises de ton Sheet « Plans de course », onglet Allure pentes.</p>
+<h3 class="sub" style="margin-top:0">Modèle d’allure</h3><p class="note" style="margin-top:0">Temps d’une section = distance × allure selon la pente × (1 + technicité) × (1 + dégradation). Avec un GPX, la pente est lue tous les 200 m ; sinon le D+ et le D− saisis sont répartis sur des montées et descentes types. Valeurs de départ reprises de ton Sheet « Plans de course », onglet Allure pentes.</p>
 <div class="row2">
 <label class="fld"><span>Allure à plat, scénario moyen (min/km)</span><input id="c-pace" data-cm="pace" data-t="pace" inputmode="numeric" value="${pace(C.pace)}"></label>
 <label class="fld"><span>Rapide : % plus vite</span><input id="c-fast" data-cm="fast" inputmode="decimal" value="${inv(C.fast,1)}"></label>
@@ -2121,7 +2092,8 @@ function importGPX(txt,fname){
   toast(`GPX importé : ${nf(t.L/1000,1)} km, +${nf(p.trk.dp)} m${added?` · ${added} points de passage ajoutés`:''}`);
 }
 function segClimb(p,t){let pi=0;p.segs.forEach(s=>{const i=kmIdx(t,s.km),c=climb(t.e,pi,i);s.dp=c.dp;s.dm=c.dm;pi=i})}
-async function needTrack(){const p=plan();if(!p?.trk||S.tracks[p.id]||S.tracks['_'+p.id])return;S.tracks['_'+p.id]=1;try{const t=decTrack(await Store.track(p.id));if(!t){S.tracks['_'+p.id]=2;rr()}if(t){S.tracks[p.id]=t;if(p.mode==='precis'&&p.segAlgo!==2&&p.segSrc!=='manual'){resegment(p,EPS.includes(p.eps)?p.eps:autoEps(p,t));touch(p)}else if(p.mode==='precis'&&p.segs?.some(s=>s.dp==null)){segClimb(p,t);touch(p)}rr()}}catch(e){delete S.tracks['_'+p.id]}}
+function fixSegs(p,t){if(p.mode!=='precis')return;if(p.segAlgo!==2&&p.segSrc!=='manual'){resegment(p,EPS.includes(p.eps)?p.eps:autoEps(p,t));touch(p);rr()}else if(p.segs?.some(s=>s.dp==null)){segClimb(p,t);touch(p);rr()}}
+async function needTrack(){const p=plan();if(!p?.trk)return;if(S.tracks[p.id]){fixSegs(p,S.tracks[p.id]);return}if(S.tracks['_'+p.id])return;S.tracks['_'+p.id]=1;try{const t=decTrack(await Store.track(p.id));if(!t)S.tracks['_'+p.id]=2;else{S.tracks[p.id]=t;memo.clear();fixSegs(p,t)}rr()}catch(e){delete S.tracks['_'+p.id]}}
 
 /* ================= feuilles & toasts ================= */
 let lastFocus=null;
@@ -2139,7 +2111,7 @@ let tt;
 function toast(msg,undo){const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-a="undo">Annuler</button>':''}`;el.hidden=false;S.undo=undo||null;clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true;S.undo=null},6000)}
 
 /* ================= actions ================= */
-function openPlan(id){const p=S.plans[id];S.view='plan';S.pid=id;S.ed={};S.nro=null;S.selLeg=null;S.ns=-1;S.open=null;S.eps=null;S.tab=times(p,'m').dist>0?'temps':'nutri';render();scrollTo(0,0)}
+function openPlan(id){const p=S.plans[id];S.view='plan';S.pid=id;S.ed={};S.selLeg=null;S.ns=-1;S.open=null;S.eps=null;S.tab=times(p,'m').dist>0?'temps':'nutri';render();scrollTo(0,0)}
 function sortPts(p){const a=p.pts[0],z=p.pts.at(-1),mid=p.pts.slice(1,-1).sort((x,y)=>(x.km??1e9)-(y.km??1e9));p.pts=[a,...mid,z]}
 /* un point qui perd son statut : ce qu'on y emportait revient à l'assistance précédente, ce qu'on y mangeait aussi s'il n'y a plus de ravito */
 function mergeEat(p,i){const x=p.pts[i],y=p.pts[i-1];if(!y||!x?.eat?.length)return;y.eat=y.eat||[];x.eat.forEach(it=>{const o=y.eat.find(z=>z.f===it.f&&(z.m||'run')==='run');if(o)o.q=Math.round((+o.q+ +it.q)*100)/100;else y.eat.push({f:it.f,q:+it.q,m:'run'})});if(x.ate!=null||y.ate!=null){y.ate=agg([...realList(y),...realList(x)])}}
@@ -2202,8 +2174,8 @@ function bindVal(t,raw){switch(t){case 'txt':return raw;case 'date':return raw||
 const listOf=(p,li)=>{const [i,k]=li.split(':');const x=p.pts[+i];if(k==='ate'&&x.ate==null)x.ate=agg(x.eat);x[k]=x[k]||[];return x[k]};
 
 document.addEventListener('click',e=>{
-  if(!e.target.closest('#ctx')&&!e.target.closest('[data-stm]'))closeStm();
-  const npf=e.target.closest('.npick .prof');if(npf){const p=plan(),r=npf.getBoundingClientRect(),X=profX(p),km=(e.clientX-r.left)/r.width*X;let i=p.pts.findIndex((x,k)=>k<p.pts.length-1&&km>=(x.km??0)&&km<(p.pts[k+1].km??Infinity));if(i<0)i=p.pts.length-2;S.ns=i;render();return}
+  if(!e.target.closest('#ctx')&&!e.target.closest('[data-stm],[data-efm]'))closeStm();
+  const npf=e.target.closest('.npick .prof');if(npf){const p=plan(),r=npf.getBoundingClientRect(),X=profX(p),km=(e.clientX-r.left)/r.width*X;let i=p.pts.findIndex((x,k)=>k<p.pts.length-1&&km>=(x.km??0)&&km<(p.pts[k+1].km??Infinity));if(i<0)i=p.pts.length-2;setNs(i);return}
   const om=$('.pmenu:not(#ctx):not([hidden])');if(om&&!e.target.closest('.pmw')){om.hidden=true;$('.pmb')?.setAttribute('aria-expanded','false')}
   const tg=e.target.closest('.tgd>summary');if(tg){S.tgOpen=!tg.parentElement.open;return}
   const sm=e.target.closest('.sgd>summary');if(sm){S.sgOpen=!sm.parentElement.open;return}
@@ -2238,12 +2210,11 @@ document.addEventListener('click',e=>{
   if(d.gmode!==undefined&&p){p.gearDone=d.gmode==='1';touch(p);render();return}
   if(d.tab){const y0=scrollY;S.tab=d.tab;render();const ph=app.querySelector('.ph'),tb=app.querySelector('.tabs');if(ph&&tb){const y=ph.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(tb).marginTop)||0);if(y0>y)scrollTo(0,y)}return}
   if(d.sc){S.sc=d.sc;render();return}
-  if(d.ns!==undefined){S.ns=+d.ns;render();const tb=app.querySelector('.tabs');if(tb&&scrollY>0){const y=app.querySelector('.ph').getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(tb).marginTop)||0);if(scrollY>y)scrollTo(0,y)}return}
+  if(d.ns!==undefined){setNs(+d.ns);return}
   if(d.nm){S.nm=d.nm;render();return}
-  if(d.ed){S.ed=S.ed||{};S.ed[d.ed]=d.on!=='1';if(d.ed==='nutri'&&!S.ed.nutri)S.ns=-1;render();const ph=app.querySelector('.ph'),tb=app.querySelector('.tabs');if(ph&&tb){const y=ph.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(tb).marginTop)||0);if(scrollY>y)scrollTo(0,y)}return}
-  if(d.nro!==undefined){S.nro=S.nro===+d.nro?null:+d.nro;render();return}
-  if(d.gons!==undefined){const i=+d.gons;S.tab='nutri';S.nm='plan';S.ed=S.ed||{};S.ed.nutri=true;S.ns=Math.min(i,p.pts.length-2);render();scrollTo(0,0);return}
-  if(d.stm){const m=$('#ctx');if(m&&!m.hidden&&m.dataset.for===d.stm){closeStm();return}openStm(b);$('#ctx').dataset.for=d.stm;return}
+  if(d.ed){S.ed=S.ed||{};S.ed[d.ed]=d.on!=='1';render();const ph=app.querySelector('.ph'),tb=app.querySelector('.tabs');if(ph&&tb){const y=ph.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(tb).marginTop)||0);if(scrollY>y)scrollTo(0,y)}return}
+  if(d.gons!==undefined){const i=+d.gons;S.tab='nutri';S.nm='plan';S.ns=Math.min(i,p.pts.length-2);render();scrollTo(0,0);return}
+  if(d.stm||d.efm){const m=$('#ctx'),k=d.stm||'e'+d.efm;if(m&&!m.hidden&&m.dataset.for===k){closeStm();return}(d.stm?openStm:openEfm)(b);$('#ctx').dataset.for=k;return}
   if(d.sts){const [i,j,v]=d.sts.split(':'),list=p.pts[+i]?.eat,it=list?.[+j];closeStm();if(!it)return;if(v==='run'||v==='site'){it.m=v;delete it.at}else{it.m='carry';const k=+v.slice(1);if(k===+i)delete it.at;else it.at=k}const key=x=>(x.m||'run')+':'+(x.m==='carry'?(x.at??+i):'');const o=list.findIndex((x,k)=>k!==+j&&x.f===it.f&&key(x)===key(it));if(o>=0){list[o].q=Math.round((+list[o].q+ +it.q)*100)/100;list.splice(+j,1)}touch(p);render();return}
   if(d.em){const list=listOf(p,d.li),it=list[+d.ei];if(!it)return;it.m=d.em;const o=list.findIndex((x,k)=>k!==+d.ei&&x.f===it.f&&(x.m||'run')===d.em);if(o>=0){list[o].q=Math.round((+list[o].q+ +it.q)*100)/100;list.splice(+d.ei,1)}touch(p);render();return}
   if(d.pdel!==undefined){const j=+d.pdel,snap=structuredClone(p.prog);p.prog.splice(j,1);touch(p);render();toast('Étape supprimée',()=>{p.prog=snap;touch(p);render()});return}
@@ -2254,7 +2225,7 @@ document.addEventListener('click',e=>{
   if(d.eps!==undefined){S.eps=+d.eps;render();return}
   if(d.pick){const [i,k]=d.pick.split(':');openPicker(+i,k);return}
   if(d.tech!==undefined){if(d.bind==='leg'){const R=times(p,S.sc),ref=R.L[S.leg].ref;if(+d.tech)ref.tech=+d.tech;else delete ref.tech;touch(p);b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}setPath(p,d.bind,+d.tech||undefined);touch(p);render();return}
-  if(d.eff){const x=p.pts[+d.i];if(x){x.effort=d.eff;touch(p);render()}return}
+  if(d.eff){const x=p.pts[+d.i];closeStm();if(x){x.effort=d.eff;touch(p);render()}return}
   if(d.q){const list=listOf(p,d.li),it=list[+d.i];if(!it)return;const st=stepOf(S.foods[it.f]);it.q=Math.round(((+it.q||0)+st*(+d.q))*100)/100;if(it.q<=0)list.splice(+d.i,1);touch(p);render();return}
   if(d.food){openFood(d.food);return}
   if(d.add){const list=tgtList(),f=S.foods[d.add],ke=S.tgt.k==='eat';if(!list||!f)return;let it=list.find(x=>x.f===f.id&&(!ke||(x.m||'run')==='run'));if(!it){it=ke?{f:f.id,q:0,m:'run'}:{f:f.id,q:0};list.push(it)}it.q=Math.round((+it.q+stepOf(f))*100)/100;touch(p);render();const em=b.querySelector('em');em.textContent='× '+nf(it.q,2);em.className='on';return}
@@ -2336,8 +2307,9 @@ function applyData(d){
 }
 async function boot(){
   try{
-    applyData(await Store.boot({change:sync,data(d){applyData(d);rr()},track(k){const r=k.startsWith('real:'),id=r?k.slice(5):k,o=r?S.reals:S.tracks;delete o[id];delete o['_'+id];memo.clear();if(S.pid===id)rr()}}));
-    S.state='ok';
+    applyData(await Store.boot({change:sync,data(d){applyData(d);rr()},async track(k){const r=k.startsWith('real:'),id=r?k.slice(5):k,o=r?S.reals:S.tracks;if(r)delete o[id];else try{o[id]=decTrack(await Store.track(k))}catch(e){}delete o['_'+id];memo.clear();rr()}}));
+    for(const [id,x] of await Store.tracks())if(S.plans[id]?.trk){const t=decTrack(x);if(t)S.tracks[id]=t}
+    memo.clear();S.state='ok';
   }catch(e){S.state='ok';toast('Stockage du téléphone indisponible : '+(e?.message||''))}
   render();sync();Store.sync(true);
 }

@@ -887,33 +887,61 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .seg.mini button{flex:0 0 auto;min-height:36px;padding:4px 11px;font-size:13px}
 .nsrc{margin:0 0 10px;font-size:13px}
 .nchips{position:relative}
-body.lv-on{background:#000}
 body.lv-on .top,body.lv-on main{display:none}
-body.lv-on #toast{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
-#live{max-width:560px;margin:0 auto;padding:0 16px calc(130px + env(safe-area-inset-bottom,0px));color:var(--ink)}
-#live button{border:1px solid var(--line);border-radius:4px;background:#000;color:var(--ink);font-weight:700}
-.lv-top{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:8px;padding:8px 0;color:var(--mute);font-size:14px;text-align:center}
+body.lv-on #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+#live{position:fixed;inset:0;z-index:20;overflow-y:auto;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top,0px) 16px calc(130px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+#live.run{display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}
+#live.run>*{flex:none}
+#live button{border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font-weight:600;touch-action:manipulation}
+.lv-top{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px;height:44px;color:var(--mute);font-size:16px;text-align:center}
 .lv-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#live .lv-top button{min-height:44px;color:var(--mute)}
+#live .lv-top button{min-height:44px;padding:0;border:0;font-size:17px;text-align:left}#live .lv-top button:last-child{text-align:right}
+.lv-c,.lv-c b,.lv-pt,.lv-big,.lv-km,.lv-q{font-family:"Barlow Condensed",sans-serif}
+.lv-h{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding-top:4px}
+.lv-c{font-weight:600;font-size:40px;line-height:44px}
+#live .lv-dep{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 0 0 16px;border:0;font-size:16px;font-weight:400;color:var(--mute)}
+.lv-ed{display:flex;align-items:center;gap:8px}.lv-ed input{height:44px;min-width:112px;padding:0 8px;border:1px solid var(--mute);border-radius:4px;background:var(--raise);color:var(--ink);font-size:17px}
+#live .lv-ed button{min-width:44px;min-height:44px;padding:0;border:0;font-size:17px;text-align:right}
+.lv-pt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:6px}
+.lv-pt h2{margin:0;font-size:36px;line-height:40px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lv-pt span{flex:none;font-size:20px;font-weight:600;color:var(--mute)}.lv-pt span.w{color:var(--ale)}
+.lv-big{display:flex;align-items:center;gap:16px;font-weight:700;white-space:nowrap}
+.lv-big>b{font-size:72px;line-height:64px;letter-spacing:-.5px;font-weight:700}
+.lv-big div b{display:block;font-size:38px;line-height:36px;color:var(--sab);font-weight:700}
+.lv-big div span{display:block;font-size:30px;line-height:32px;font-weight:600;color:var(--gla)}.lv-big div span.late{color:var(--amb)}
+.lv-pf{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.lv-bar{height:10px;margin:12px 0 4px;border-radius:4px;background:var(--sigt);overflow:hidden}.lv-bar i{display:block;height:100%;background:var(--sig)}
+.lv-km{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;font-weight:700;font-size:24px;line-height:28px;white-space:nowrap}
+.lv-km small{font-size:20px;font-weight:600;color:var(--mute)}.lv-km div{display:flex;gap:10px}.lv-km .u{color:var(--gla)}.lv-km .d{color:var(--sab)}
+#live.run>.lv-g{flex:0 1 auto;min-height:92px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;margin:auto -16px 0;padding:8px 16px;overflow-y:auto}
+.lv-g>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+#live .lv-g .p{min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:10px 12px;border:0;background:var(--raise);text-align:left}
+#live .lv-g .p:active{background:var(--line)}#live .lv-g .on{box-shadow:inset 0 0 0 2px var(--gla)}
+.lv-g .n{font-size:17px;line-height:19px;font-weight:500;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lv-g .r{display:flex;align-items:flex-end;justify-content:space-between;width:100%}
+.lv-q{font-weight:700;font-size:34px;line-height:28px}.on .lv-q{color:var(--gla)}.lv-q small{font-size:22px;font-weight:600;color:#a8a49a}
+.lv-g .r em{font:600 22px/28px "Barlow Condensed",sans-serif}
+#live .lv-g .m{position:absolute;right:52px;bottom:2px;width:44px;height:44px;padding:0;border:0;display:grid;place-items:center}
+#live .lv-g .oth{justify-content:center;align-items:center;background:none;border:1px dashed var(--line);color:var(--mute);font-size:16px}
+.lv-last{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:8px;padding:2px 12px;border:1px solid var(--line);border-radius:4px;font-size:17px;line-height:20px;font-weight:500}
+.lv-last div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-last small{display:block;font-size:16px;font-weight:400;color:var(--mute)}
+#live .lv-last button{flex:none;min-height:44px;padding:0 0 0 20px;border:0;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.lv-b{margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card)}
+.lv-b dl{max-height:112px;overflow-y:auto;display:grid;grid-template-columns:104px minmax(0,1fr);row-gap:4px;margin:0 0 10px;font-size:18px;line-height:24px}
+.lv-b dt{color:var(--sab)}.lv-b dd{margin:0;font-weight:500}
+#live .lv-b .lv-go{min-height:84px;font-size:34px;font-weight:700}
+@media(max-height:760px){.lv-big>b{font-size:60px;line-height:54px}#live .lv-b .lv-go{min-height:68px;font-size:30px}.lv-b dl{font-size:16px;line-height:20px}}
 .lv-in h2{margin:0;font-size:38px;line-height:1.05;overflow-wrap:anywhere}
 .lv-in p{margin:6px 0 0;font-size:16px}.lv-in p.w{color:var(--ale);font-weight:700}
 .lv-in .seg{margin-top:16px}.lv-in .seg button{border-width:0}.lv-in .seg button+button{border-left-width:1px}#live .seg button[aria-pressed=true]{background:var(--sigt)}
 .lv-ch{font:800 clamp(64px,21vw,104px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
-.lv-in .lv-l{color:var(--mute);margin-top:2px}
-.lv-n{margin:14px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.lv-n small{color:var(--mute);font-size:15px}
-.lv-n div{font-size:20px}.lv-n div b{font:800 38px/1.1 "Barlow Condensed",sans-serif}
-.lv-f,.lv-p{list-style:none;margin:0;padding:0}
-.lv-f li{display:grid;grid-template-columns:minmax(0,1fr) auto 48px 76px;gap:8px;align-items:center;padding:5px 0;font-size:17px}
-.lv-f li>span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
-.lv-f b{font-size:22px;font-variant-numeric:tabular-nums}.lv-f b small{color:var(--mute);font-size:15px}.lv-f .ok b{color:var(--gla)}
-.lv-f button{min-height:56px;font-size:22px}.lv-f button:disabled{opacity:.25}#live .lv-f .add{border-color:var(--sig);color:var(--sig)}
+.lv-p{list-style:none;margin:0;padding:0}
 .lv-d{margin-top:10px;color:var(--mute)}.lv-d summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.lv-d summary::before{content:"+";margin-right:8px;font-weight:700}
 .lv-o{display:flex;flex-wrap:wrap;gap:8px}.lv-o button{min-height:48px;padding:6px 14px}
 .lv-p li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 0;color:var(--ink)}
-.lv-p input{font-size:17px;min-height:44px;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+.lv-p input{font-size:17px;min-height:44px;background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
 #live .lv-b2{display:block;width:100%;min-height:48px;margin-top:10px;color:var(--mute)}#live .lv-b2.dng{color:var(--ale)}
-.lv-foot{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#000}
+.lv-foot{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card)}
 #live .lv-go{display:block;width:100%;max-width:528px;margin:0 auto;min-height:96px;padding:8px 14px;background:var(--sig);border-color:var(--sig);color:var(--on);font:800 32px/1.05 "Barlow Condensed",sans-serif;touch-action:manipulation}
 .lv-go small{display:block;color:inherit;font:700 15px Barlow,sans-serif}
 @media(max-width:760px){.nhead{flex-wrap:nowrap;gap:6px}.nhead .seg.mini button{padding:4px 7px;font-size:12px}}
@@ -963,7 +991,7 @@ const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
 const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFL={leger:'Effort léger',modere:'Effort modéré',fort:'Effort fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='23 · 23 déc. 2026';
+const APPV='24 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -1117,7 +1145,7 @@ function touch(p){memo.clear();const{id,...d}=p;const R=d.pts?times(p,'m'):null;
 
 /* ================= rendu ================= */
 let later=false;
-function rr(){const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){later=true;return}render()}
+function rr(){if(lvOpen){lvData();return}const a=document.activeElement;if(a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){later=true;return}render()}
 app.addEventListener('focusout',()=>{if(later){later=false;setTimeout(rr,0)}});
 /* ---- ne redessiner que ce qui change ----
    draw() compare le nouveau HTML à la page et ne touche qu'aux éléments différents. Quand on change d'écran (key), tout est remplacé. */
@@ -2296,7 +2324,7 @@ function setMode(p,m){
 }
 const A={
   newPlan(){const id=uid(),p=normPlan({id,name:'Nouvelle sortie',t:Date.now(),date:today(),start:'08:00',mode:'simple',pts:[{id:uid(),name:'Départ',type:'depart',km:0,items:[],effort:'leger'},{id:uid(),name:'Arrivée',type:'arrivee',km:null,h:3}]});S.plans[id]=p;touch(p);openPlan(id);S.tab='parcours';render();const i=$('#pname');i?.focus();i?.select()},
-  live(){if(LV&&!S.plans[LV.pid])LV=null;const p=plan();if(!LV){if(!p)return;LV={pid:p.id,sc:S.sc,t0:null,pass:{},log:[]}}else if(p&&p.id!==LV.pid)toast('Un Live est déjà en cours sur ce plan');lvShow()},
+  live(){if(LV&&!S.plans[LV.pid])LV=null;const p=plan();if(LV)delete LV.off;if(!LV){if(!p)return;if(lvIn(p))lvBegin(p);else LV={pid:p.id,sc:S.sc,t0:null,pass:{},log:[]}}else if(p&&p.id!==LV.pid)toast('Un Live est déjà en cours sur ce plan');lvShow()},
   back(){S.view='plans';render();scrollTo(0,0)},
   copyPrev(b){const p=plan(),i=+b.dataset.i,x=p.pts[i],y=p.pts[i-1];if(!y)return;const snap=structuredClone(x.eat||[]);x.eat=x.eat||[];(y.eat||[]).forEach(it=>{const o=x.eat.find(z=>z.f===it.f&&(z.m||'run')===(it.m||'run'));if(o)o.q=Math.round((+o.q+ +it.q)*100)/100;else x.eat.push({...it})});touch(p);render();toast('Section précédente reprise',()=>{x.eat=snap;touch(p);render()})},
   ateReset(b){const p=plan(),x=p.pts[+b.dataset.i],was=x.ate;delete x.ate;touch(p);render();toast('Section remise comme prévu',()=>{x.ate=was;touch(p);render()})},
@@ -2468,14 +2496,62 @@ document.addEventListener('submit',e=>{
 });
 
 /* ================= mode Live =================
-   Écran seul, sans réseau ni SVG. L'état est écrit dans localStorage à chaque geste : si iOS ferme l'app, on le retrouve.
-   LV={pid, sc, t0 (ms), pass:{idPoint:ms}, log:[{s:idPoint de départ de la section, f, q, t}], stop} */
+   Écran seul, sans réseau. Il s'ouvre tout seul entre le départ prévu et la fin estimée du plan. L'état est écrit dans localStorage à chaque geste : si iOS ferme l'app, on le retrouve.
+   LV={pid, sc, t0 (ms), pass:{idPoint:ms}, log:[{s:idPoint de départ de la section, f, q, t}], stop,
+   auto (parti tout seul, à l'heure du plan), off (fermé à la main : ne se rouvre pas tout seul)} */
 let LV=(()=>{try{const v=JSON.parse(localStorage.getItem('tp-live'));return v?.t0?v:null}catch(e){return null}})(),lvOpen=false,lvT=0,lvLast=0;
 const lvEl=$('#live');
 function lvSave(){try{if(LV?.t0)localStorage.setItem('tp-live',JSON.stringify(LV));else localStorage.removeItem('tp-live')}catch(e){toast('Live non enregistré : stockage du téléphone plein')}}
 const lvHM=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
-function lvShow(){lvOpen=true;Store.pause(true);closeStm();$('#ov').hidden=true;document.body.style.overflow='';document.body.classList.add('lv-on');app.innerHTML='';lvEl.hidden=false;lvDraw();scrollTo(0,0)}
-function lvHide(){lvOpen=false;clearTimeout(lvT);lvEl.hidden=true;lvEl.innerHTML='';document.body.classList.remove('lv-on');if(LV&&!LV.t0)LV=null;render();Store.pause(false);Store.sync(true)}
+function lvShow(){lvOpen=true;Store.pause(true);closeStm();$('#ov').hidden=true;document.body.style.overflow='';document.body.classList.add('lv-on');app.innerHTML='';lvEl.hidden=false;lvDraw();lvEl.scrollTop=0}
+function lvHide(){lvOpen=false;lvEd=lvOth=false;if(LV?.t0){LV.off=1;lvSave()}clearTimeout(lvT);lvEl.hidden=true;lvEl.innerHTML='';document.body.classList.remove('lv-on');if(LV&&!LV.t0)LV=null;render();Store.pause(false);Store.sync(true)}
+/* ---- départ automatique ---- */
+let lvEd=false,lvOth=false,lvAt=0;
+function lvStart(p){if(!p?.date)return null;const [y,m,d]=p.date.split('-').map(Number),[a,b]=(p.start||'08:00').split(':').map(Number),t=+new Date(y,m-1,d,a,b);return isNaN(t)?null:t}
+const lvKey=p=>[p.id,p.date,p.start].join('|');
+/* pendant la course : du départ prévu à la fin du scénario lent, sauf si elle est déjà enregistrée */
+function lvIn(p){const t=lvStart(p),now=Date.now();if(t==null||now<t||now>t+times(p,'l').T*1000)return false;
+  return!(p.live?.t0>t-432e5)&&!(p.real&&p.real.date>=p.date)}
+function lvBegin(p){LV={pid:p.id,sc:S.sc,t0:lvStart(p),pass:{},log:[],auto:1};lvSave()}
+const lvBlank=()=>LV.auto&&!LV.log.length&&!Object.keys(LV.pass).length;
+function lvAuto(){
+  clearTimeout(lvAt);if(lvOpen)return true;
+  if(LV){const p=S.plans[LV.pid];if(!p||(lvBlank()&&Date.now()>LV.t0+times(p,'l').T*1500)){LV=null;lvSave()}else if(LV.off)return false;else{S.view='plan';S.pid=p.id;S.tab='temps';lvShow();return true}}
+  let off='';try{off=localStorage.getItem('tp-lvoff')||''}catch(e){}
+  const ps=Object.values(S.plans),p=ps.filter(x=>lvIn(x)&&lvKey(x)!==off).sort((a,b)=>lvStart(b)-lvStart(a))[0];
+  if(p){
+    if(!$('#ov').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){lvAt=setTimeout(lvAuto,20000);return false} /* pas pendant une saisie */
+    lvBegin(p);S.view='plan';S.pid=p.id;S.tab='temps';lvShow();
+    /* une seule synchro, pour partir avec la dernière version du plan */
+    Store.pause(false);Promise.resolve(Store.sync(true)).finally(()=>{if(lvOpen)Store.pause(true)});return true}
+  const nx=Math.min(...ps.map(lvStart).filter(t=>t>Date.now()&&t-Date.now()<864e5));if(isFinite(nx))lvAt=setTimeout(lvAuto,nx-Date.now()+500);
+  return false;
+}
+/* le plan vient de changer pendant que le Live est ouvert */
+function lvData(){
+  if(lvEd||!LV)return;const p=S.plans[LV.pid];
+  if(p&&LV.t0&&lvBlank()){if(!lvIn(p)){LV=null;lvSave();lvHide();return}LV.t0=lvStart(p);lvSave()}
+  lvDraw();
+}
+/* ---- profil de la section et position estimée ---- */
+function lvProf(p,c){
+  const a=p.pts[c].km,b=p.pts[c+1].km,tr=trkOf(p);if(!(b>a))return null;
+  let f=null;if(tr)f=x=>altM(tr,x*1000);
+  else if(p.mode==='precis'&&p.segs?.length){const xs=[0,...p.segs.map(x=>x.km)],ys=[p.alt0??0,...p.segs.map(x=>x.alt)];f=x=>{let j=1;while(j<xs.length-1&&xs[j]<x)j++;const d=xs[j]-xs[j-1];return ys[j-1]+(ys[j]-ys[j-1])*(d>0?clamp((x-xs[j-1])/d,0,1):1)}}
+  if(!f)return null;
+  const n=86,al=Array.from({length:n},(_,i)=>f(a+(b-a)*i/(n-1))),lo=Math.min(...al),hi=Math.max(...al),span=Math.max(hi-lo,30),H=innerHeight<=760?66:106,X=i=>7+i/(n-1)*344,Y=v=>H-8-(v-lo)/span*(H-16);
+  /* 100 m de montée comptent comme 1 km de plat */
+  const ef=[0];for(let i=1;i<n;i++)ef.push(ef[i-1]+(b-a)/(n-1)+Math.max(0,al[i]-al[i-1])/100);
+  return{H,X,Y,al,ef,lo,hi,pts:al.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1))};
+}
+let lvP=null,lvSeg=[0,1],lvMin=-1;
+function lvPos(now){
+  const part=clamp((now-lvSeg[0])/Math.max(1,lvSeg[1]-lvSeg[0]),0,1),bar=$('#lvbar');if(bar)bar.style.width=(part*100).toFixed(1)+'%';
+  const P=lvP,dot=$('#lvdot');if(!P||!dot)return;
+  const t=part*P.ef.at(-1);let k=1;while(k<P.ef.length-1&&P.ef[k]<t)k++;
+  const f=clamp((t-P.ef[k-1])/(P.ef[k]-P.ef[k-1]),0,1),x=P.X(k-1+f).toFixed(1),y=P.Y(P.al[k-1]+f*(P.al[k]-P.al[k-1])).toFixed(1);
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);$('#lvdone').setAttribute('d','M'+[...P.pts.slice(0,k),x+' '+y].join('L')+`L${x} ${P.H}L7 ${P.H}Z`);
+}
 /* où on en est : dernier point passé, prochain point, heure prévue à partir du dernier passage réel */
 function lvNow(p){
   const n=p.pts.length,at=i=>i===0?LV.t0:LV.pass[p.pts[i].id],M=times(p,LV.sc);let cur=0;for(let i=1;i<n;i++)if(at(i))cur=i;
@@ -2490,63 +2566,79 @@ function lvPasses(p,N){
 function lvDraw(){
   const p=S.plans[LV.pid];if(!p){LV=null;lvSave();lvHide();return}
   const top=`<div class="lv-top"><button data-lv="hide">‹ Plan</button><span>${esc(p.name)}</span>${LV.t0&&!LV.stop?'<button data-lv="stop">Fin</button>':'<i></i>'}</div>`;
+  const scen=`<div class="seg" role="group" aria-label="Scénario suivi">${SCK.map(k=>`<button data-lv="sc" data-k="${k}" aria-pressed="${LV.sc===k}">${SC[k]}<small>${hm(times(p,k).T)}</small></button>`).join('')}</div>`;
   if(!LV.t0){
-    const [a,b]=p.start.split(':').map(Number),d=new Date();d.setHours(a,b,0,0);const ago=Date.now()-d;
+    const d=new Date(),[a,b]=(p.start||'08:00').split(':').map(Number),z=lvStart(p);d.setHours(a,b,0,0);if(z&&Date.now()-z>0&&Date.now()-z<1728e5)d.setTime(z);const ago=Date.now()-d;lvEl.className='';
     draw(lvEl,top+`<div class="lv-in"><h2>Prêt ?</h2><p>Le chrono part quand tu touches Départ. À chaque point, touche Passage en arrivant.</p>
-<div class="seg" role="group" aria-label="Scénario suivi">${SCK.map(k=>`<button data-lv="sc" data-k="${k}" aria-pressed="${LV.sc===k}">${SC[k]}<small>${hm(times(p,k).T)}</small></button>`).join('')}</div>
-${ago>6e4&&ago<432e5?`<button class="lv-b2" data-lv="go0" data-t="${+d}">Je suis parti à ${lvHM(+d)}</button>`:''}</div><div class="lv-foot"><button class="lv-go" data-lv="go">Départ</button></div>`,'pret');return}
+${scen}
+${ago>6e4&&ago<1728e5?`<button class="lv-b2" data-lv="go0" data-t="${+d}">Je suis parti à ${lvHM(+d)}</button>`:''}</div><div class="lv-foot"><button class="lv-go" data-lv="go">Départ</button></div>`,'pret');return}
   const N=lvNow(p),fin=LV.stop||N.done;
   if(fin){
-    const e=N.at(N.cur);
+    const e=N.at(N.cur);lvEl.className='';
     draw(lvEl,top+`<div class="lv-in"><h2>${N.done?'Arrivée !':'Terminer le Live ?'}</h2>${N.cur?`<div class="lv-ch">${hms((e-LV.t0)/1000)}</div><p>${N.done?`${dlt(N.late)} vs ${SC[LV.sc].toLowerCase()}`:`Dernier passage : ${esc(p.pts[N.cur].name)}`}</p>`:'<p>Aucun passage noté.</p>'}
-<p>${LV.log.length?'Ce que tu as noté remplacera la nutrition réelle des sections courues.':'Aucune prise notée : la nutrition réelle ne change pas.'}</p>${lvPasses(p,N)}
+<p>${LV.log.length?'Ce que tu as noté remplacera la nutrition réelle des sections courues.':'Aucune prise notée : la nutrition réelle ne change pas.'}</p>${N.done?'':`<p>Temps prévus suivis :</p>${scen}`}${lvPasses(p,N)}
 <button class="lv-b2" data-lv="${N.done&&!LV.stop?'undo':'resume'}">${N.done&&!LV.stop?'Annuler l’arrivée':'Reprendre le Live'}</button><button class="lv-b2 dng" data-lv="wipe">Effacer ce Live</button></div>
 ${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save">Enregistrer dans le plan</button></div>':''}`,'fin');clearTimeout(lvT);return}
   const c=N.cur,A=p.pts[c],B=p.pts[c+1],eta=N.pred(c+1),r=recap(p,c+1),li=l=>l.map(it=>`${fname(it.f)} × ${nf(it.q,2)}`).join(', ');
-  let cut='';if(B.cut){const st=lvHM(LV.t0),e=clockMin(st,(eta-LV.t0)/1000),m=Math.round(cutMin(st,B.cut,e)-e);cut=`<p class="${m<15?'w':''}">Barrière ${esc(B.cut)} · ${m>=0?`${dur(m*60)} de marge`:`${dur(-m*60)} trop tard`}</p>`}
-  const km=A.km!=null&&B.km!=null?`km ${nf(A.km,1)} → ${nf(B.km,1)}`:'',dp=N.M.L.filter(l=>l.w===c+1).reduce((t,l)=>t+(l.net?Math.max(0,(l.g||0)*l.dist):(l.dp||0)),0);
-  const F=lvFoods(p,c),oth=agg(p.pts.flatMap(x=>x.eat||[])).filter(it=>!F.some(x=>x.f===it.f));
-  draw(lvEl,top+`<div class="lv-in"><div class="lv-ch" id="lvch"></div>${c?`<p class="lv-l">${esc(A.name)} à ${lvHM(N.at(c))} · <b class="${N.late>30?'neg':'pos'}">${dlt(N.late)}</b> vs ${SC[LV.sc].toLowerCase()}</p>`:`<p class="lv-l">Départ à ${lvHM(LV.t0)}</p>`}
-<div class="lv-n"><small>${['Depuis '+esc(A.name),km,dp>=1?`+${nf(dp)} m`:''].filter(Boolean).join(' · ')}</small><h2>${esc(B.name)}</h2><div><b>${lvHM(eta)}</b> <span id="lvin"></span></div>${cut}${r.site.length?`<p>Sur place : ${li(r.site)}</p>`:''}${r.take.length?`<p>À prendre : ${li(r.take)}</p>`:''}</div>
-${F.length?`<ul class="lv-f">${F.map(x=>`<li class="${x.q&&x.n>=x.q?'ok':''}"><span>${fname(x.f)}</span><b>${nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</b><button data-lv="less" data-f="${esc(x.f)}" aria-label="Retirer ${fname(x.f)}" ${x.n>0?'':'disabled'}>−</button><button class="add" data-lv="add" data-f="${esc(x.f)}" data-q="${lvStep(x.f,x.q)}" aria-label="${fname(x.f)} pris">+${lvStep(x.f,x.q)}</button></li>`).join('')}</ul>`:'<p class="lv-l">Rien de prévu à manger sur cette section.</p>'}
-${oth.length?`<details class="lv-d"><summary>Autre aliment</summary><div class="lv-o">${oth.map(x=>`<button data-lv="add" data-f="${esc(x.f)}" data-q="${lvStep(x.f,x.q)}">${fname(x.f)}</button>`).join('')}</div></details>`:''}
-${lvPasses(p,N)}${c?`<button class="lv-b2" data-lv="undo">Annuler le passage à ${esc(A.name)}</button>`:''}</div>
-<div class="lv-foot"><button class="lv-go" data-lv="pass"><small>${c+1===N.n-1?'Arrivée':'Passage'}</small>${esc(B.name)}</button></div>`,'point'+c);
-  lvEta=eta;lvTick();
+  let cut='';if(B.cut){const st=lvHM(LV.t0),e=clockMin(st,(eta-LV.t0)/1000),m=Math.round(cutMin(st,B.cut,e)-e);cut=`<span class="${m<15?'w':''}">Barrière ${esc(B.cut)}</span>`}
+  const sum=f=>N.M.L.filter(l=>l.w===c+1).reduce((t,l)=>t+f(l),0),dp=sum(l=>l.net?Math.max(0,(l.g||0)*l.dist):(l.dp||0)),dm=sum(l=>l.net?Math.max(0,-(l.g||0)*l.dist):(l.dm||0)),dist=B.km!=null&&A.km!=null?B.km-A.km:0;
+  const F=lvFoods(p,c),oth=agg(p.pts.flatMap(x=>x.eat||[])).filter(it=>!F.some(x=>x.f===it.f)),P=lvP=lvProf(p,c),here=LV.log.at(-1)?.s===A.id?LV.log.at(-1):null;
+  const ic=(d,col='var(--ink)')=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="${col}" stroke-width="3"><path d="${d}"/></svg>`;
+  const dep=lvEd?`<div class="lv-ed"><input type="time" id="lvdep" value="${lvHM(LV.t0)}" aria-label="Heure de départ"><button data-lv="depok" aria-label="Valider l’heure de départ">OK</button></div>`
+    :`<button class="lv-dep" data-lv="dep" aria-label="Départ à ${lvHM(LV.t0)}, modifier"><span>Départ à ${lvHM(LV.t0)}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink)" stroke-width="2"><path d="M3 17l1-4L13.5 3.5l3 3L7 16z"/><path d="M11.5 5.5l3 3"/></svg></button>`;
+  const tile=x=>{const st=lvStep(x.f,x.q),ok=x.q&&x.n>=x.q;return `<div><button class="p ${x.n>0?'on':''}" data-lv="add" data-f="${esc(x.f)}" data-q="${st}" aria-label="${fname(x.f)}, ${nf(x.n,2)}${x.q?` sur ${nf(x.q,2)}`:''}, ajouter ${st}"><span class="n">${fname(x.f)}</span><span class="r"><span class="lv-q">${nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</span>${ok?ic('M4 15l7 7L24 7','var(--gla)'):st>1?`<em>+${st}</em>`:ic('M14 4v20M4 14h20')}</span></button>${x.n>0?`<button class="m" data-lv="less" data-f="${esc(x.f)}" aria-label="${fname(x.f)}, retirer ${st}">${ic('M4 14h20')}</button>`:''}</div>`};
+  const last=here?['Dernière prise',`${fname(here.f)}${here.q>1?` × ${nf(here.q,2)}`:''} à ${lvHM(here.t)}`]:c?['Dernier passage',`${esc(A.name)} à ${lvHM(N.at(c))} · ${dlt(N.late)}`]:['Dernière prise','Aucune'];
+  lvEl.className='run';
+  draw(lvEl,top+`<div class="lv-h"><div class="lv-c" id="lvch"></div>${dep}</div>
+<div class="lv-pt"><h2>${esc(B.name)}</h2>${cut}</div>
+<div class="lv-big"><b>${dur(N.M.arr[c+1]-N.M.arr[c])}</b><div><b>à ${lvHM(eta)}</b><span id="lvin"></span></div></div>
+${P?`<svg class="lv-pf" role="img" aria-label="Profil de la section, de ${nf(P.lo)} à ${nf(P.hi)} m, avec la position estimée" viewBox="0 0 358 ${P.H}"><path d="M${P.pts.join('L')}L351 ${P.H}L7 ${P.H}Z" fill="var(--sig)" fill-opacity=".14"/><path id="lvdone" fill="var(--sig)" fill-opacity=".5"/><path d="M${P.pts.join('L')}" fill="none" stroke="var(--sig)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle id="lvdot" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></svg>`:'<div class="lv-bar"><i id="lvbar"></i></div>'}
+${dist>0?`<div class="lv-km"><small>km ${nf(A.km,1)}</small><div><span>${nf(dist,1)} km</span>${dp>=1?`<span class="u" aria-label="Dénivelé positif ${nf(dp)} m">+${nf(dp)} m</span>`:''}${dm>=1?`<span class="d" aria-label="Dénivelé négatif ${nf(dm)} m">−${nf(dm)} m</span>`:''}</div><small>km ${nf(B.km,1)}</small></div>`:''}
+<div class="lv-g">${F.map(tile).join('')}${lvOth?oth.map(x=>tile({f:x.f,q:0,n:0})).join(''):oth.length?'<div><button class="p oth" data-lv="oth">Autre aliment</button></div>':''}</div>
+<div class="lv-last"><div aria-live="polite"><small>${last[0]}</small>${last[1]}</div>${here||c?'<button data-lv="undo">Annuler</button>':''}</div>
+<div class="lv-b">${r.site.length||r.take.length?`<dl>${r.site.length?`<dt>Sur place</dt><dd>${li(r.site)}</dd>`:''}${r.take.length?`<dt>À emporter</dt><dd>${li(r.take)}</dd>`:''}</dl>`:''}<button class="lv-go" data-lv="pass">${c+1===N.n-1&&/arriv/i.test(B.name)?'':'Passage '}${esc(B.name)}</button></div>`,'point'+c);
+  lvEta=eta;lvSeg=[N.at(c)+(c?(+A.pause||0)*6e4:0),eta];lvMin=-1;lvTick();
 }
-/* seule mise à jour automatique : deux textes, et rien du tout quand l'écran est éteint */
+/* seule mise à jour automatique : le chrono, puis le temps restant et la position une fois par minute, et rien du tout quand l'écran est éteint */
 let lvEta=0;
 function lvTick(){
   clearTimeout(lvT);const c=$('#lvch');if(!c||!lvOpen||document.hidden)return;
-  const now=Date.now();c.textContent=hms(Math.max(0,Math.floor((now-LV.t0)/1000)));
-  const m=Math.round((lvEta-now)/6e4),t=m>0?`dans ${dur(m*60)}`:m<0?`attendu il y a ${dur(-m*60)}`:'maintenant',e=$('#lvin');if(e.textContent!==t)e.textContent=t;
+  const now=Date.now(),el=Math.floor((now-LV.t0)/1000);c.textContent=el<0?'−'+hms(-el):hms(el);
+  const mn=Math.floor(el/60);if(mn!==lvMin){lvMin=mn;lvPos(now);const m=Math.round((lvEta-now)/6e4),e=$('#lvin');e.textContent=m<0?`retard ${dur(-m*60)}`:m===0?'maintenant':`dans ${dur(m*60)}`;e.className=m<0?'late':''}
   lvT=setTimeout(lvTick,1005-((now-LV.t0)%1000+1000)%1000);
 }
 document.addEventListener('visibilitychange',()=>{if(lvOpen&&!document.hidden)lvTick()});
+/* heure saisie -> date la plus proche de l'ancienne (passage de minuit) */
+function lvClock(txt,old){const [a,b]=(txt||'').split(':').map(Number);if(!Number.isFinite(a)||!Number.isFinite(b))return null;const d=new Date(old);d.setHours(a,b,0,0);let v=+d;if(v-old>432e5)v-=864e5;else if(old-v>432e5)v+=864e5;return lvHM(old)===lvHM(v)?old:v}
 lvEl.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;e.stopPropagation();
   const p=S.plans[LV.pid],a=b.dataset.lv,now=Date.now();
   if(a==='hide'){lvHide();return}
   if(a==='sc')LV.sc=b.dataset.k;
-  else if(a==='go'||a==='go0'){LV.t0=a==='go'?now:+b.dataset.t;lvLast=now;scrollTo(0,0)}
+  else if(a==='go'||a==='go0'){LV.t0=a==='go'?now:+b.dataset.t;lvLast=now;lvEl.scrollTop=0}
   else if(a==='pass'){if(now-lvLast<3000)return; /* double appui : le bouton désigne déjà le point suivant */
-    const N=lvNow(p);LV.pass[p.pts[N.cur+1].id]=now;lvLast=now;navigator.vibrate?.(60);scrollTo(0,0)}
+    if(now<LV.t0){toast('Le départ n’est pas encore passé : corrige l’heure si tu es déjà parti');return}lvOth=false;
+    const N=lvNow(p);LV.pass[p.pts[N.cur+1].id]=now;lvLast=now;navigator.vibrate?.(60)}
+  else if(a==='dep'){lvEd=true;lvDraw();$('#lvdep').focus();return}
+  else if(a==='depok'){const v=lvClock($('#lvdep').value,LV.t0),N=lvNow(p),first=Math.min(...Object.values(LV.pass));lvEd=false;
+    if(v!=null&&v!==LV.t0){if(v>=first||v>now+432e5)toast('Le départ doit être avant ton premier passage');else{LV.t0=v;delete LV.auto}}}
+  else if(a==='oth'){lvOth=true;lvDraw();return}
+  else if(a==='undo'&&!LV.stop&&!lvNow(p).done&&LV.log.at(-1)?.s===p.pts[lvNow(p).cur].id)LV.log.pop();
   else if(a==='undo'){const N=lvNow(p);if(N.cur)delete LV.pass[p.pts[N.cur].id];lvLast=0}
   else if(a==='add')LV.log.push({s:p.pts[lvNow(p).cur].id,f:b.dataset.f,q:+b.dataset.q,t:now});
   else if(a==='less'){const id=p.pts[lvNow(p).cur].id,i=LV.log.findLastIndex(l=>l.s===id&&l.f===b.dataset.f);if(i>=0)LV.log.splice(i,1)}
   else if(a==='stop')LV.stop=true;
   else if(a==='resume')delete LV.stop;
-  else if(a==='wipe'){if(b.dataset.sure){LV=null;lvSave();lvHide();toast('Live effacé');return}b.dataset.sure=1;b.textContent='Toucher encore pour tout effacer';return}
+  else if(a==='wipe'){if(b.dataset.sure){try{localStorage.setItem('tp-lvoff',lvKey(p))}catch(e){}LV=null;lvSave();lvHide();toast('Live effacé');return}b.dataset.sure=1;b.textContent='Toucher encore pour tout effacer';return}
   else if(a==='save'){lvFinish(p);return}
   lvSave();lvDraw();
 });
 lvEl.addEventListener('change',e=>{
   const t=e.target;if(t.dataset.lvt===undefined)return;e.stopPropagation();
-  const p=S.plans[LV.pid],N=lvNow(p),i=+t.dataset.lvt,old=N.at(i),[a,b]=t.value.split(':').map(Number);if(isNaN(b)){t.value=lvHM(old);return}
-  const d=new Date(old);d.setHours(a,b,0,0);let v=+d;if(v-old>432e5)v-=864e5;else if(old-v>432e5)v+=864e5; /* passage de minuit */
+  const p=S.plans[LV.pid],N=lvNow(p),i=+t.dataset.lvt,old=N.at(i),v=lvClock(t.value,old);if(v==null){t.value=lvHM(old);return}
   let lo=-Infinity,hi=Date.now();for(let k=0;k<N.n;k++){const x=N.at(k);if(!x)continue;if(k<i)lo=Math.max(lo,x);if(k>i)hi=Math.min(hi,x)}
   if(v<=lo||v>hi){toast('Cette heure n’est pas entre les points voisins');t.value=lvHM(old);return}
-  if(i===0)LV.t0=v;else LV.pass[p.pts[i].id]=v;lvSave();const o=t.closest('details').open;lvDraw();const n=lvEl.querySelector('.lv-p')?.closest('details');if(n)n.open=o;
+  if(i===0){LV.t0=v;delete LV.auto}else LV.pass[p.pts[i].id]=v;lvSave();const o=t.closest('details').open;lvDraw();const n=lvEl.querySelector('.lv-p')?.closest('details');if(n)n.open=o;
 });
 /* activité reconstituée à partir des passages : exacte aux points, répartie comme le plan entre deux points */
 function lvReal(p,N){
@@ -2591,11 +2683,11 @@ async function boot(){
     for(const [id,x] of await Store.tracks())if(S.plans[id]?.trk){const t=decTrack(x);if(t)S.tracks[id]=t}
     memo.clear();S.state='ok';
   }catch(e){S.state='ok';toast('Stockage du téléphone indisponible : '+(e?.message||''))}
-  if(LV){if(S.plans[LV.pid]){S.view='plan';S.pid=LV.pid;S.tab='temps';lvShow();sync();return}LV=null;lvSave()}
+  if(lvAuto()){sync();return}
   render();sync();Store.sync(true);
 }
 /* iOS n'a pas de synchro en arrière-plan : on synchronise à l'ouverture, au retour dans l'app et au retour du réseau */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const s=Store.status();if(s.queued||s.err||Date.now()-s.last>60000)Store.sync(true)}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(S.state==='ok'&&lvAuto())return;const s=Store.status();if(s.queued||s.err||Date.now()-s.last>60000)Store.sync(true)}});
 addEventListener('online',()=>Store.sync(true));
 addEventListener('offline',()=>Store.sync(false));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

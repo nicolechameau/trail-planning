@@ -466,6 +466,9 @@ input[type=range]{accent-color:var(--sig)}
 .trk{border-radius:0}.trk i{background:var(--gla);border-radius:0}.r.w .trk i{background:var(--ale)}
 .sheet{background:var(--raise);border-radius:4px 4px 0 0}
 @media(min-width:700px){.sheet{border-radius:4px}}
+@media(max-width:699px){.sheet{position:relative}.sheet::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:999px;background:var(--mute)}}
+.lv-m.gl{clip-path:inset(-120px 0 0)} /* la Nutrition glisse derrière le bas de l'écran */
+.lv-m.gl .lv-nu{background:rgba(14,14,13,.72)}#live .lv-m.gl .lv-nx{background:none}
 .pick em{background:var(--card)}.pick em.on{background:var(--sig);color:var(--on)}
 #toast{background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:4px}
 #toast button{background:transparent;color:var(--sig);border:1px solid var(--sig);border-radius:4px}
@@ -931,7 +934,11 @@ body.lv-on #toast{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto}
 .lv-nu{position:absolute;inset:calc(-1*env(safe-area-inset-top,0px)) 0 0;z-index:3;display:flex;flex-direction:column}
 #live .lv-nx{flex:1 0 calc(60px + env(safe-area-inset-top,0px));width:100%;padding:0;border:0;border-radius:0;background:rgba(14,14,13,.72);display:flex;align-items:flex-end}
 .lv-nx span{display:grid;place-items:center;width:100%;height:20px;border-radius:4px 4px 0 0;background:var(--card)}.lv-nx i{width:40px;height:4px;border-radius:999px;background:var(--mute)}
-.lv-ns{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--card)}.lv-ns h2{flex:none;margin:0;padding:0 16px;font:700 40px/44px "Barlow Condensed",sans-serif}
+.lv-ns{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--card)}
+.lv-gh{flex:none;padding:4px 16px 0;white-space:nowrap;font-family:"Barlow Condensed",sans-serif}.lv-gh>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lv-gh h2{margin:0;font:600 26px/32px "Barlow Condensed",sans-serif}.lv-gh p{margin:0;color:var(--gla);font:400 16px/28px Barlow,sans-serif}.lv-gh p b{margin-left:6px;font:700 26px/28px "Barlow Condensed",sans-serif}
+.lv-gv{font-weight:700;font-size:72px;line-height:64px;letter-spacing:-.5px;color:var(--sig)}.lv-gv small{margin-left:6px;font-size:30px;letter-spacing:0;color:inherit}
+.lv-gb{height:8px;margin:4px 0;box-shadow:inset 0 0 0 1px var(--mute)}.lv-gb i{display:block;width:0;height:8px;background:var(--sig)}
 .lv-g{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px;padding:8px 16px;overflow-y:auto;scrollbar-width:none}
 .lv-g>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
 #live .lv-g .p,.lv-g .lv-ed{min-height:104px}
@@ -941,7 +948,7 @@ body.lv-on #toast{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto}
 .lv-sg{display:flex;gap:4px;width:100%;height:8px}.lv-sg i{flex:1 1 0;box-shadow:inset 0 0 0 1px var(--mute)}.lv-sg i.f{background:var(--gla);box-shadow:none}.ok .lv-sg i.f{background:var(--on)}
 .lv-g .n{width:100%;font-size:22px;line-height:24px;font-weight:600;overflow-wrap:anywhere}
 .lv-g .r{padding:0;border:0;gap:0;display:flex;align-items:flex-end;justify-content:space-between;width:100%}
-.lv-q{font-weight:700;font-size:44px;line-height:34px;white-space:nowrap}.on .lv-q{color:var(--gla)}.lv-q small{line-height:0;font-size:22px;font-weight:600;color:#a8a49a}.lv-q.sm{font-size:28px}.lv-q.sm small{font-size:17px}.lv-q.xs{line-height:26px}.lv-q.xs small{display:block;line-height:16px}.lv-g .ok .lv-q{color:var(--on)}.lv-g .ok .lv-q small{color:var(--raise)}
+.lv-q{font-weight:700;font-size:44px;line-height:34px;white-space:nowrap}.on .lv-q{color:var(--gla)}.lv-q small{line-height:0;font-size:22px;font-weight:600;color:#a8a49a}.lv-q.sm{font-size:28px}.lv-q.sm small{font-size:17px}.lv-q.xs{line-height:26px}.lv-q.xs small{display:block;line-height:16px}.lv-g .ok .lv-q{color:var(--on)}.lv-g .ok .lv-q small{color:var(--raise)}.lv-q .lv-tr{display:inline-block;padding:0 6px;border-radius:4px;background:var(--on);color:var(--amb)}
 .lv-g .r em{font:600 22px/28px "Barlow Condensed",sans-serif}
 #live .lv-g .m{position:absolute;right:50px;bottom:2px;width:44px;height:44px;padding:0;border:0;display:grid;place-items:center}
 #live .lv-g .oth{justify-content:center;align-items:center;background:none;box-shadow:inset 0 0 0 2px var(--mute)}
@@ -954,7 +961,7 @@ body.lv-on #toast{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto}
 .lv-lp b{display:block;font:700 24px/24px "Barlow Condensed",sans-serif;color:var(--gla)}.lv-lp b.late,.lv-tb .late{color:var(--amb)}
 .lv-last .lv-rv{left:-1px;right:-1px;font-weight:400}
 .lv-tb{display:grid;grid-template-columns:minmax(0,1fr) 60px 80px 88px;column-gap:8px;padding:8px 0;border-top:1px solid var(--line);font:500 20px/24px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}.lv-tb:first-child{padding-top:0;border:0;font:400 16px/20px Barlow,sans-serif;color:var(--mute)}
-.lv-tb span:first-child{text-align:left;color:var(--sab)}.lv-tb.me,.lv-tb.me span:first-child{font-weight:700;color:var(--ink)}.lv-tb .ea{color:var(--gla)}
+.lv-tb span:first-child{text-align:left;color:var(--sab)}.lv-tb.me,.lv-tb.me span:first-child{font-weight:700;color:var(--sig)}.lv-tb .ea{color:var(--gla)}
 .lv-pa{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;margin-bottom:-10px;font-size:17px;font-weight:500;white-space:nowrap}#live .lv-pa>button{min-height:44px;padding:0;border:0;display:flex;align-items:center;gap:8px;font-size:17px}.lv-pa>button span{text-decoration:underline;text-underline-offset:4px}.lv-pa input{background:var(--card)}
 .lv-ac{flex:none;display:flex;align-items:center}#live .lv-ac button{min-width:44px;min-height:44px;padding:0;border:0;display:grid;place-items:center}
 #live .lv-ac .u{padding-left:12px;font-size:17px;text-decoration:underline;text-underline-offset:4px}
@@ -1023,7 +1030,7 @@ const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
 const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFL={leger:'Effort léger',modere:'Effort modéré',fort:'Effort fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='28 · 23 déc. 2026';
+const APPV='29 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -2293,6 +2300,37 @@ async function needTrack(){const p=plan();if(!p?.trk)return;if(S.tracks[p.id]){f
 /* ================= feuilles & toasts ================= */
 let lastFocus=null;
 function sheet(title,body){lastFocus=document.activeElement;$('#sht').textContent=title;$('#shb').innerHTML=body;$('#ov').hidden=false;$('#shb').scrollTop=0;document.body.style.overflow='hidden';$('#ov .sh-x').focus()}
+/* glisser vers le bas ferme le volet ou le menu touché, comme un appui à côté.
+   Le défilement garde la priorité tant que le contenu n'est pas en haut ; une fiche à remplir ne se ferme que par son en-tête. */
+let gl=null;
+const glSt=(g,o)=>g.ps.forEach(n=>Object.assign(n.style,o));
+const glEnd=g=>{glSt(g,{transform:'',opacity:'',transition:''});g.el.closest('.lv-m')?.classList.remove('gl')};
+const glClose=el=>{if(!el.isConnected||el.hidden)return;
+  if(el.closest('#live'))$('#live [data-lv=close]')?.click();else if(el.closest('#ov'))closeSheet();
+  else{el.hidden=true;$('.pmb')?.setAttribute('aria-expanded','false')}};
+document.addEventListener('touchstart',e=>{
+  if(gl){if(gl.on)glBack(gl);gl=null;return} /* deuxième doigt : on annule */
+  const t=e.target,el=t.closest?.('.lv-rv,.lv-nu,.sheet,.pmenu');if(!el||e.touches.length>1||t.closest('input,textarea,select'))return;
+  if(el.matches('.sheet')&&!t.closest('.sh-h')&&t!==el&&$('#shb').querySelector('input:not([type=checkbox]):not([type=search]),textarea,select'))return;
+  for(let n=t;n&&n!==el.parentNode;n=n.parentNode)if(n.scrollTop>0)return;
+  const a=e.touches[0];gl={el,ps:el.matches('.lv-nu')?el.querySelectorAll('.lv-nx span,.lv-ns'):[el],x:a.clientX,y:a.clientY,t:e.timeStamp,d:0,on:false,ok:false,big:el.matches('.lv-nu,.sheet')};
+},{passive:true});
+const glBack=g=>{glSt(g,{transition:'transform .18s,opacity .18s',transform:'',opacity:''});setTimeout(()=>glEnd(g),200)};
+document.addEventListener('touchmove',e=>{
+  const g=gl;if(!g)return;const a=e.touches[0],dx=a.clientX-g.x,dy=a.clientY-g.y;
+  if(!g.ok){if(!dx&&!dy)return;if(dy<=Math.abs(dx)||!e.cancelable){gl=null;return}g.ok=true}
+  if(e.cancelable)e.preventDefault();
+  if(!g.on){if(dy<8)return;g.on=true;glSt(g,{transition:'none'});if(g.el.matches('.lv-nu'))g.el.closest('.lv-m').classList.add('gl')}
+  g.d=Math.max(0,dy);g.v=g.d/Math.max(1,e.timeStamp-g.t);glSt(g,{transform:`translateY(${g.d}px)`,opacity:g.big?'':Math.max(.3,1-g.d/200)});
+},{passive:false});
+document.addEventListener('touchend',e=>{
+  const g=gl;gl=null;if(!g||!g.on)return;if(e.cancelable)e.preventDefault(); /* pas d'appui sur le bouton sous le doigt */
+  if(g.d>Math.min(90,g.el.offsetHeight*.3)||g.d>24&&g.v>.5){
+    glSt(g,{transition:'transform .16s ease-in,opacity .16s',...(g.big?{transform:`translateY(${g.el.offsetHeight}px)`}:{opacity:'0'})});
+    setTimeout(()=>{glClose(g.el);glEnd(g)},160)}
+  else glBack(g);
+},{passive:false});
+document.addEventListener('touchcancel',()=>{const g=gl;gl=null;if(g?.on)glBack(g)});
 function closeSheet(){if($('#ov').hidden)return;$('#ov').hidden=true;document.body.style.overflow='';S.edit=undefined;S.leg=null;S.tgt=null;S.ga=null;S.ge=null;S.linkTo=null;render();lastFocus?.focus?.()}
 function tgtList(){const p=plan(),t=S.tgt;if(!p||!t)return null;return listOf(p,t.i+':'+t.k)}
 function pickRow(f){const q=tgtList()?.find(x=>x.f===f.id&&(S.tgt.k!=='eat'||(x.m||'run')==='run'))?.q||0;return `<li data-n="${esc(norm(f.name))}"><button data-add="${esc(f.id)}"><span><b>${esc(f.name)}</b><small>${nf(f.c,1)} g gluc. · ${nf(f.kcal)} kcal${+f.w?` · ${nf(f.w)} ml`:''}</small></span><em class="${q?'on':''}">${q?'× '+nf(q,2):'+'}</em></button></li>`}
@@ -2632,7 +2670,7 @@ ${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save
   lvCut=null;if(B.cut){const st=lvHM(LV.t0),e=clockMin(st,(eta-LV.t0)/1000);lvCut=eta+(cutMin(st,B.cut,e)-e)*6e4}
   /* un segment par prise prévue, une seule barre au-delà de 12 */
   const seg=(x,st)=>{if(!x.q)return '';const n=Math.ceil(x.q/st),k=Math.min(n,Math.round(x.n/st));return `<span class="lv-sg" aria-hidden="true">${n>12?`${k?`<i class="f" style="flex-grow:${k}"></i>`:''}${k<n?`<i style="flex-grow:${n-k}"></i>`:''}`:Array.from({length:n},(_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')}</span>`};
-  const tile=x=>{const st=lvStep(x.f,x.q),ok=x.q&&x.n>=x.q;return `<div><button class="p ${x.n>0?'on':''}${ok?' ok':''}" data-lv="add" data-f="${esc(x.f)}" data-q="${st}" aria-label="${fname(x.f)}, ${nf(x.n,2)}${x.q?` sur ${nf(x.q,2)}`:''}, ajouter ${st}"><span class="n">${fname(x.f)}</span>${seg(x,st)}<span class="r"><span class="lv-q${(k=>k>4?' sm xs':k>3?' sm':'')((nf(x.n,2)+(x.q?nf(x.q,2):'')).length)}">${nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</span>${st>1?`<em>+${st}</em>`:ic('M14 4v20M4 14h20')}</span></button>${x.n>0?`<button class="m" data-lv="less" data-f="${esc(x.f)}" aria-label="${fname(x.f)}, retirer ${st}">${ic('M4 14h20')}</button>`:''}</div>`};
+  const tile=x=>{const st=lvStep(x.f,x.q),ok=x.q&&x.n>=x.q;return `<div><button class="p ${x.n>0?'on':''}${ok?' ok':''}" data-lv="add" data-f="${esc(x.f)}" data-q="${st}" aria-label="${fname(x.f)}, ${nf(x.n,2)}${x.q?` sur ${nf(x.q,2)}`:''}, ajouter ${st}"><span class="n">${fname(x.f)}</span>${seg(x,st)}<span class="r"><span class="lv-q${(k=>k>4?' sm xs':k>3?' sm':'')((nf(x.n,2)+(x.q?nf(x.q,2):'')).length)}">${x.q&&x.n>x.q?`<span class="lv-tr">${nf(x.n,2)}</span>`:nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</span>${st>1?`<em>+${st}</em>`:ic('M14 4v20M4 14h20')}</span></button>${x.n>0?`<button class="m" data-lv="less" data-f="${esc(x.f)}" aria-label="${fname(x.f)}, retirer ${st}">${ic('M4 14h20')}</button>`:''}</div>`};
   /* dernier passage : temps depuis le départ, comparé aux trois scénarios au même point */
   const iop=lvEd==='info'||lvEd==='pass',ci=c||1,kmi=(p.pts[ci].km??0)-(p.pts[0].km??0),re=c?(N.at(c)-LV.t0)/1000:0,al=t=>kmi>0&&t>0?pace(t/kmi)+'/km':'–';
   const scs=SCK.map(k=>{const t=times(p,k).arr[ci];return{k,t,d:Math.round(re/60)-Math.round(t/60)}}),df=d=>d?(d<0?'−':'+')+dur(Math.abs(d)*60):'à l’heure',dc=d=>d>0?'late':'ea';
@@ -2640,6 +2678,7 @@ ${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save
   const row=(n,t,v,k='',m='')=>`<div class="lv-tb ${m}"><span>${n}</span><span>${t}</span><span>${v}</span><span class="${k}">`;
   const info=!iop?'':`<div class="lv-rv" id="lvps">${row('','Temps','Allure')}${c?'Différence':'Arrivée'}</span></div>${c?row('Réel',dur(re),al(re),'','me')+'</span></div>':''}${scs.map(x=>row(SC[x.k],dur(x.t),al(x.t),c?dc(x.d):'')+(c?df(x.d):lvHM(LV.t0+x.t*1000))+'</span></div>').join('')}
 <div class="lv-pa">${lvEd==='pass'?`<div>Heure ${c?'de passage':'de départ'}</div>${ed(N.at(c),c?`Heure de passage, ${esc(A.name)}`:'Heure de départ')}`:`${c?'<button data-lv="undo"><span>Annuler le passage</span></button>':'<i></i>'}<button data-lv="edit" data-k="pass">${pen}<span>Modifier l’heure${c?'':' de départ'}</span></button>`}</div></div>`;
+  lvGl=F.reduce((t,x)=>t+eat([{f:x.f,q:x.n}]).c,0);lvObj=+(cfg()[A.effort]||cfg().leger).c||0;lvS0=N.at(c);
   const full=lvEd==='prof';lvAll=full?lvProf(p,-1):null;
   const svg=(P,l)=>`<svg class="lv-pf" role="img" aria-label="${l}, de ${nf(P.lo)} à ${nf(P.hi)} m, avec la position estimée" viewBox="0 0 358 ${P.H}"><path d="M${P.pts.join('L')}L351 ${P.H}L7 ${P.H}Z" fill="var(--sig)" fill-opacity=".14"/><path id="lvdone" fill="var(--sig)" fill-opacity=".5"/>${P.mk.map(m=>`<path d="M${m.x.toFixed(1)} ${m.r*21+19}V${P.H}" stroke="var(--mute)" stroke-width="1"/>`).join('')}<path d="M${P.pts.join('L')}" fill="none" stroke="var(--sig)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${P.mk.map(m=>`<circle cx="${m.x.toFixed(1)}" cy="${m.r*21+10}" r="9" fill="${N.at(m.i)?'var(--gla)':m.i===c+1?'var(--sig)':'var(--sab)'}"/><text x="${m.x.toFixed(1)}" y="${m.r*21+14.5}" fill="var(--on)">${m.i}</text>`).join('')}<circle id="lvdot" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></svg>`;
   lvEl.className=lvNut?'run nut':'run';
@@ -2651,7 +2690,7 @@ ${full?`<div class="lv-full"><button class="lv-tp" data-lv="edit" data-k="prof" 
 ${dist>0?`<div class="lv-km"><small>km ${nf(A.km,1)}</small><div><span>${nf(dist,1)} km</span>${dp>=1?`<span class="u" aria-label="Dénivelé positif ${nf(dp)} m">+${nf(dp)} m</span>`:''}${dm>=1?`<span class="d" aria-label="Dénivelé négatif ${nf(dm)} m">−${nf(dm)} m</span>`:''}</div><small>km ${nf(B.km,1)}</small></div>`:''}</button>
 <div class="lv-w"><button data-lv="nut" aria-label="Nutrition, ${got} prises${tot?` sur ${tot}`:''}, ouvrir"><span>Nutrition</span><span><span>${got}<small>${tot?` / ${tot}`:''} prise${(tot||got)>1?'s':''}</small></span>${chev('M2 3l7 7L2 17')}</span></button>
 ${rv?`<div class="lv-rw${rop?' op':''}">${rop?`<div class="lv-rv" id="lvrv"><dl>${r.site.length?`<dt>Sur place</dt><dd>${li(r.site)}</dd>`:''}${r.take.length?`<dt>À emporter</dt><dd>${li(r.take)}</dd>`:''}</dl></div>`:''}<button data-lv="edit" data-k="ravito" aria-expanded="${rop}" aria-controls="lvrv"><span>Instructions ravito</span>${chev(rop?'M-5 13l7-7l7 7':'M2 3l7 7L2 17')}</button></div>`:''}</div>`}
-${lvNut?`<div class="lv-nu" role="dialog" aria-label="Nutrition"><button class="lv-nx" data-lv="close" aria-label="Fermer Nutrition"><span><i></i></span></button><div class="lv-ns"><h2>Nutrition</h2>
+${lvNut?`<div class="lv-nu" role="dialog" aria-label="Nutrition"><button class="lv-nx" data-lv="close" aria-label="Fermer Nutrition"><span><i></i></span></button><div class="lv-ns"><div class="lv-gh"><div><div><h2>Glucides horaires</h2><p>Objectif<b>${nf(lvObj)} g/h</b></p></div><div class="lv-gv"><span id="lvgh"></span><small>g/h</small></div></div><div class="lv-gb" aria-hidden="true"><i id="lvgb"></i></div></div>
 <div class="lv-g">${F.map(tile).join('')}${lvEd==='food'?`<div class="lv-ed"><input type="text" id="lved" list="lvfd" placeholder="Aliment" autocomplete="off" enterkeyhint="done" aria-label="Nom de l’aliment"><button data-lv="edok" aria-label="Ajouter cet aliment">OK</button><datalist id="lvfd">${names}</datalist></div>`:`<div><button class="p oth" data-lv="edit" data-k="food" aria-label="Ajouter un aliment">${ic('M14 4v20M4 14h20')}</button></div>`}</div></div></div>`:''}</div>
 <div class="lv-last${lvNut?'':' co'}${iop?' op':''}">${lvNut?lvEd==='prise'&&pr?`<div>${fname(pr.f)}</div>${ed(pr.t,'Heure de la dernière prise')}`:`<div aria-live="polite"><small>Dernière prise</small>${pr?`${fname(pr.f)}${pr.q>1?` × ${nf(pr.q,2)}`:''} à ${lvHM(pr.t)}`:'Aucune'}</div>${pr?`<div class="lv-ac"><button data-lv="edit" data-k="prise" aria-label="Modifier l’heure de ${fname(pr.f)}, ${lvHM(pr.t)}">${pen}</button><button class="u" data-lv="unlog">Annuler</button></div>`:''}`
 :`<button class="lv-lp" data-lv="edit" data-k="info" aria-expanded="${iop}" aria-controls="lvps"><span aria-live="polite"><small>Dernier passage</small><span>${pv}</span></span>${c?`<span><small>Scénario ${SC[near.k].toLowerCase()}</small><b class="${dc(near.d)}">${df(near.d)}</b></span>`:''}${chev(iop?'M-5 13l7-7l7 7':'M2 3l7 7L2 17')}</button>${info}`}</div>
@@ -2660,10 +2699,13 @@ ${lvNut?`<div class="lv-nu" role="dialog" aria-label="Nutrition"><button class="
 }
 /* seule mise à jour automatique : le chrono, puis le temps restant et la position une fois par minute, et rien du tout quand l'écran est éteint */
 let lvEta=0,lvCut=null;
+/* glucides par heure : ce qui a été mangé depuis le dernier passage, sur le temps écoulé depuis. Le premier quart d'heure compte entier, sinon un gel pris tout de suite donne des centaines de g/h */
+let lvGl=0,lvObj=0,lvS0=0;
+function lvGph(now){const e=$('#lvgh');if(!e)return;const v=Math.round(lvGl/(Math.max(9e5,now-lvS0)/36e5));e.textContent=v;$('#lvgb').style.width=(lvObj?Math.min(100,v/lvObj*100):0).toFixed(1)+'%'}
 function lvTick(){
   clearTimeout(lvT);const c=$('#lvch');if(!c||!lvOpen||document.hidden)return;
   const now=Date.now(),el=Math.floor((now-LV.t0)/1000);const ae=Math.abs(el),B=c.querySelectorAll('b');[(el<0?'−':'')+Math.floor(ae/3600),pad(Math.floor(ae/60)%60),pad(ae%60)].forEach((v,i)=>{if(B[i].textContent!==v)B[i].textContent=v});
-  const mn=Math.floor(el/60);if(mn!==lvMin){lvMin=mn;lvPos(now);const m=Math.round((lvEta-now)/6e4),e=$('#lvin');e.textContent=m<0?`retard ${dur(-m*60)}`:m===0?'maintenant':`dans ${dur(m*60)}`;e.className=m<0?'late':'';
+  const mn=Math.floor(el/60);if(mn!==lvMin){lvMin=mn;lvPos(now);lvGph(now);const m=Math.round((lvEta-now)/6e4),e=$('#lvin');e.textContent=m<0?`retard ${dur(-m*60)}`:m===0?'maintenant':`dans ${dur(m*60)}`;e.className=m<0?'late':'';
     const g=$('#lvmg');if(g&&lvCut!=null){const x=Math.floor((lvCut-Math.max(lvEta,now))/6e4);g.textContent=x<0?`dépassée ${dur(-x*60)}`:`marge ${dur(x*60)}`;g.className=x<0?'x':x<30?'w':''}}
   lvT=setTimeout(lvTick,1005-((now-LV.t0)%1000+1000)%1000);
 }

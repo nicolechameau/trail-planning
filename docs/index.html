@@ -935,17 +935,27 @@ body.lv-on #toast{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto}
 .lv-g{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px;padding:8px 16px;overflow-y:auto;scrollbar-width:none}
 .lv-g>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
 #live .lv-g .p,.lv-g .lv-ed{min-height:104px}
-#live .lv-g .p{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 14px;border:0;background:var(--raise);text-align:left}
+#live .lv-g .p{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:10px 14px;border:0;background:var(--raise);text-align:left}
 #live .lv-g .p:active{background:var(--line)}#live .lv-g .on{box-shadow:inset 0 0 0 2px var(--gla)}
+#live .lv-g .ok{background:var(--gla)}#live .lv-g .ok,#live .lv-g .ok+.m{color:var(--on)}#live .lv-g .ok:active{background:var(--sab)}
+.lv-sg{display:flex;gap:4px;width:100%;height:8px}.lv-sg i{flex:1 1 0;box-shadow:inset 0 0 0 1px var(--mute)}.lv-sg i.f{background:var(--gla);box-shadow:none}.ok .lv-sg i.f{background:var(--on)}
 .lv-g .n{width:100%;font-size:22px;line-height:24px;font-weight:600;overflow-wrap:anywhere}
 .lv-g .r{padding:0;border:0;gap:0;display:flex;align-items:flex-end;justify-content:space-between;width:100%}
-.lv-q{font-weight:700;font-size:44px;line-height:34px;white-space:nowrap}.on .lv-q{color:var(--gla)}.lv-q small{line-height:0;font-size:22px;font-weight:600;color:#a8a49a}
+.lv-q{font-weight:700;font-size:44px;line-height:34px;white-space:nowrap}.on .lv-q{color:var(--gla)}.lv-q small{line-height:0;font-size:22px;font-weight:600;color:#a8a49a}.lv-q.sm{font-size:28px}.lv-q.sm small{font-size:17px}.lv-q.xs{line-height:26px}.lv-q.xs small{display:block;line-height:16px}.lv-g .ok .lv-q{color:var(--on)}.lv-g .ok .lv-q small{color:var(--raise)}
 .lv-g .r em{font:600 22px/28px "Barlow Condensed",sans-serif}
 #live .lv-g .m{position:absolute;right:50px;bottom:2px;width:44px;height:44px;padding:0;border:0;display:grid;place-items:center}
 #live .lv-g .oth{justify-content:center;align-items:center;background:none;box-shadow:inset 0 0 0 2px var(--mute)}
 .lv-g .lv-ed{display:flex;padding:0 4px 0 8px;border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 2px var(--mute)}.lv-g .lv-ed input{flex:1 1 auto;width:auto;min-width:0;background:var(--card)}
 .lv-last{display:flex;align-items:center;justify-content:space-between;gap:8px;height:62px;margin-bottom:8px;padding:0 12px;border:1px solid var(--line);border-radius:4px;font-size:17px;line-height:20px;font-weight:500}
 .lv-last>div:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-last small{display:block;font-size:16px;font-weight:400;color:var(--mute)}
+.lv-last{position:relative}.lv-last.co{border-color:var(--mute)}.lv-last.op{z-index:4;background:var(--bg)}
+#live .lv-lp{align-self:stretch;flex:1 1 0;min-width:0;margin:0 -12px;padding:0 12px;border:0;display:flex;align-items:center;gap:12px;text-align:left;font-size:17px;line-height:20px;font-weight:500;white-space:nowrap}#live .lv-lp:active{background:var(--line)}
+.lv-lp svg{flex:none;overflow:visible}.lv-lp>span{flex:1 1 0;min-width:0}.lv-lp>span>span{display:block;overflow:hidden;text-overflow:ellipsis}.lv-lp>span+span{flex:none;text-align:right}
+.lv-lp b{display:block;font:700 24px/24px "Barlow Condensed",sans-serif;color:var(--gla)}.lv-lp b.late,.lv-tb .late{color:var(--amb)}
+.lv-last .lv-rv{left:-1px;right:-1px;font-weight:400}
+.lv-tb{display:grid;grid-template-columns:minmax(0,1fr) 60px 80px 88px;column-gap:8px;padding:8px 0;border-top:1px solid var(--line);font:500 20px/24px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}.lv-tb:first-child{padding-top:0;border:0;font:400 16px/20px Barlow,sans-serif;color:var(--mute)}
+.lv-tb span:first-child{text-align:left;color:var(--sab)}.lv-tb.me,.lv-tb.me span:first-child{font-weight:700;color:var(--ink)}.lv-tb .ea{color:var(--gla)}
+.lv-pa{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;margin-bottom:-10px;font-size:17px;font-weight:500;white-space:nowrap}#live .lv-pa>button{min-height:44px;padding:0;border:0;display:flex;align-items:center;gap:8px;font-size:17px}.lv-pa>button span{text-decoration:underline;text-underline-offset:4px}.lv-pa input{background:var(--card)}
 .lv-ac{flex:none;display:flex;align-items:center}#live .lv-ac button{min-width:44px;min-height:44px;padding:0;border:0;display:grid;place-items:center}
 #live .lv-ac .u{padding-left:12px;font-size:17px;text-decoration:underline;text-underline-offset:4px}
 .lv-b{position:relative;z-index:2;display:flex;gap:8px;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card)}
@@ -1013,7 +1023,7 @@ const SH={kcal:'Kcal',c:'Gluc.',p:'Prot.',f:'Lip.',w:'Eau'};
 const EFF={leger:'Léger',modere:'Modéré',fort:'Fort'},EFFL={leger:'Effort léger',modere:'Effort modéré',fort:'Effort fort'},EFFS=['leger','modere','fort'];
 const EFFZ={leger:'Z1–Z2',modere:'Z3',fort:'> Z3'};
 const SC={r:'Rapide',m:'Moyen',l:'Lent'},SCK=['r','m','l'];
-const APPV='27 · 23 déc. 2026';
+const APPV='28 · 23 déc. 2026';
 const isEd=(k,dflt)=>{S.ed=S.ed||{};if(S.ed[k]===undefined)S.ed[k]=dflt;return S.ed[k]};
 const edBar=(k,on,title,sub,extra='')=>`<div class="edbar ${on?'on':''}"><div><h3>${title}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="edb-a">${extra}<button class="btn ${on?'pri':''}" data-ed="${k}" data-on="${on?1:0}">${on?'Terminé':'Modifier'}</button></div></div>`;
 const TYPES={none:'Point de passage',eau:'Eau',complet:'Ravito complet',assist:'Assistance'};
@@ -2528,7 +2538,7 @@ const lvHM=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinut
 function lvShow(){lvOpen=true;Store.pause(true);closeStm();$('#ov').hidden=true;document.body.style.overflow='';document.body.classList.add('lv-on');app.innerHTML='';lvEl.hidden=false;lvDraw();lvEl.scrollTop=0}
 function lvHide(){lvOpen=false;lvEd='';lvNut=false;if(LV?.t0){LV.off=1;lvSave()}clearTimeout(lvT);lvEl.hidden=true;lvEl.innerHTML='';document.body.classList.remove('lv-on');if(LV&&!LV.t0)LV=null;render();Store.pause(false);Store.sync(true)}
 /* ---- départ automatique ---- */
-let lvEd='',lvNut=false,lvHt=144,lvAt=0; /* lvNut : feuille Nutrition ouverte ; lvHt : hauteur du profil */ /* lvEd : champ ouvert, 'pass' (dernier passage), 'prise', 'food', ou volet 'ravito' ou 'prof' (course complète) */
+let lvEd='',lvNut=false,lvHt=144,lvAt=0; /* lvNut : feuille Nutrition ouverte ; lvHt : hauteur du profil */ /* lvEd : champ ouvert ('prise', 'food', 'pass' = heure dans le volet du dernier passage) ou volet ('info' = dernier passage, 'ravito', 'prof' = course complète) */
 function lvStart(p){if(!p?.date)return null;const [y,m,d]=p.date.split('-').map(Number),[a,b]=(p.start||'08:00').split(':').map(Number),t=+new Date(y,m-1,d,a,b);return isNaN(t)?null:t}
 const lvKey=p=>[p.id,p.date,p.start].join('|');
 /* pendant la course : du départ prévu à la fin du scénario lent, sauf si elle est déjà enregistrée */
@@ -2612,7 +2622,7 @@ ${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save
   /* le profil prend la hauteur qui reste */
   lvHt=clamp(Math.floor(innerHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.scrollPaddingBottom)||0)-(small?579:615)-10+(rv?0:small?60:70)),56,144);
   const F=lvFoods(p,c),P=lvP=lvProf(p,c),pr=LV.log.at(-1);
-  const ic=(d,col='var(--ink)')=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="${col}" stroke-width="3"><path d="${d}"/></svg>`;
+  const ic=(d,col='currentColor')=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="${col}" stroke-width="3"><path d="${d}"/></svg>`;
   const pen='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink)" stroke-width="2"><path d="M3 17l1-4L13.5 3.5l3 3L7 16z"/><path d="M11.5 5.5l3 3"/></svg>';
   const ed=(v,l)=>`<div class="lv-ed"><input type="time" id="lved" value="${lvHM(v)}" aria-label="${l}"><button data-lv="edok" aria-label="Valider l’heure">OK</button></div>`,pv=`${c?esc(A.name):'Départ'} à ${lvHM(N.at(c))}`;
   const lg=B.name.length>14?' long':'',names=lvEd==='food'?[...new Set([...p.pts.flatMap(x=>x.eat||[]).map(it=>it.f),...Object.keys(S.foods)])].filter(f=>S.foods[f]).map(f=>`<option value="${fname(f)}"></option>`).join(''):'';
@@ -2620,7 +2630,16 @@ ${N.cur||LV.log.length?'<div class="lv-foot"><button class="lv-go" data-lv="save
   const pq=Math.round,tot=F.reduce((t,x)=>t+(x.q?Math.ceil(x.q/lvStep(x.f,x.q)):0),0),got=F.reduce((t,x)=>{const st=lvStep(x.f,x.q),k=pq(x.n/st);return t+(tot?Math.min(k,Math.ceil(x.q/st)):k)},0);
   const chev=d=>`<svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="var(--ink)" stroke-width="3"><path d="${d}"/></svg>`,mn=N.M.arr[c+1]-N.M.arr[c],rop=lvEd==='ravito';
   lvCut=null;if(B.cut){const st=lvHM(LV.t0),e=clockMin(st,(eta-LV.t0)/1000);lvCut=eta+(cutMin(st,B.cut,e)-e)*6e4}
-  const tile=x=>{const st=lvStep(x.f,x.q),ok=x.q&&x.n>=x.q;return `<div><button class="p ${x.n>0?'on':''}" data-lv="add" data-f="${esc(x.f)}" data-q="${st}" aria-label="${fname(x.f)}, ${nf(x.n,2)}${x.q?` sur ${nf(x.q,2)}`:''}, ajouter ${st}"><span class="n">${fname(x.f)}</span><span class="r"><span class="lv-q">${nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</span>${ok?ic('M4 15l7 7L24 7','var(--gla)'):st>1?`<em>+${st}</em>`:ic('M14 4v20M4 14h20')}</span></button>${x.n>0?`<button class="m" data-lv="less" data-f="${esc(x.f)}" aria-label="${fname(x.f)}, retirer ${st}">${ic('M4 14h20')}</button>`:''}</div>`};
+  /* un segment par prise prévue, une seule barre au-delà de 12 */
+  const seg=(x,st)=>{if(!x.q)return '';const n=Math.ceil(x.q/st),k=Math.min(n,Math.round(x.n/st));return `<span class="lv-sg" aria-hidden="true">${n>12?`${k?`<i class="f" style="flex-grow:${k}"></i>`:''}${k<n?`<i style="flex-grow:${n-k}"></i>`:''}`:Array.from({length:n},(_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')}</span>`};
+  const tile=x=>{const st=lvStep(x.f,x.q),ok=x.q&&x.n>=x.q;return `<div><button class="p ${x.n>0?'on':''}${ok?' ok':''}" data-lv="add" data-f="${esc(x.f)}" data-q="${st}" aria-label="${fname(x.f)}, ${nf(x.n,2)}${x.q?` sur ${nf(x.q,2)}`:''}, ajouter ${st}"><span class="n">${fname(x.f)}</span>${seg(x,st)}<span class="r"><span class="lv-q${(k=>k>4?' sm xs':k>3?' sm':'')((nf(x.n,2)+(x.q?nf(x.q,2):'')).length)}">${nf(x.n,2)}${x.q?`<small> / ${nf(x.q,2)}</small>`:''}</span>${st>1?`<em>+${st}</em>`:ic('M14 4v20M4 14h20')}</span></button>${x.n>0?`<button class="m" data-lv="less" data-f="${esc(x.f)}" aria-label="${fname(x.f)}, retirer ${st}">${ic('M4 14h20')}</button>`:''}</div>`};
+  /* dernier passage : temps depuis le départ, comparé aux trois scénarios au même point */
+  const iop=lvEd==='info'||lvEd==='pass',ci=c||1,kmi=(p.pts[ci].km??0)-(p.pts[0].km??0),re=c?(N.at(c)-LV.t0)/1000:0,al=t=>kmi>0&&t>0?pace(t/kmi)+'/km':'–';
+  const scs=SCK.map(k=>{const t=times(p,k).arr[ci];return{k,t,d:Math.round(re/60)-Math.round(t/60)}}),df=d=>d?(d<0?'−':'+')+dur(Math.abs(d)*60):'à l’heure',dc=d=>d>0?'late':'ea';
+  const near=[scs[1],scs[0],scs[2]].reduce((a,b)=>Math.abs(b.d)<Math.abs(a.d)?b:a);
+  const row=(n,t,v,k='',m='')=>`<div class="lv-tb ${m}"><span>${n}</span><span>${t}</span><span>${v}</span><span class="${k}">`;
+  const info=!iop?'':`<div class="lv-rv" id="lvps">${row('','Temps','Allure')}${c?'Différence':'Arrivée'}</span></div>${c?row('Réel',dur(re),al(re),'','me')+'</span></div>':''}${scs.map(x=>row(SC[x.k],dur(x.t),al(x.t),c?dc(x.d):'')+(c?df(x.d):lvHM(LV.t0+x.t*1000))+'</span></div>').join('')}
+<div class="lv-pa">${lvEd==='pass'?`<div>Heure ${c?'de passage':'de départ'}</div>${ed(N.at(c),c?`Heure de passage, ${esc(A.name)}`:'Heure de départ')}`:`${c?'<button data-lv="undo"><span>Annuler le passage</span></button>':'<i></i>'}<button data-lv="edit" data-k="pass">${pen}<span>Modifier l’heure${c?'':' de départ'}</span></button>`}</div></div>`;
   const full=lvEd==='prof';lvAll=full?lvProf(p,-1):null;
   const svg=(P,l)=>`<svg class="lv-pf" role="img" aria-label="${l}, de ${nf(P.lo)} à ${nf(P.hi)} m, avec la position estimée" viewBox="0 0 358 ${P.H}"><path d="M${P.pts.join('L')}L351 ${P.H}L7 ${P.H}Z" fill="var(--sig)" fill-opacity=".14"/><path id="lvdone" fill="var(--sig)" fill-opacity=".5"/>${P.mk.map(m=>`<path d="M${m.x.toFixed(1)} ${m.r*21+19}V${P.H}" stroke="var(--mute)" stroke-width="1"/>`).join('')}<path d="M${P.pts.join('L')}" fill="none" stroke="var(--sig)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${P.mk.map(m=>`<circle cx="${m.x.toFixed(1)}" cy="${m.r*21+10}" r="9" fill="${N.at(m.i)?'var(--gla)':m.i===c+1?'var(--sig)':'var(--sab)'}"/><text x="${m.x.toFixed(1)}" y="${m.r*21+14.5}" fill="var(--on)">${m.i}</text>`).join('')}<circle id="lvdot" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></svg>`;
   lvEl.className=lvNut?'run nut':'run';
@@ -2634,9 +2653,9 @@ ${dist>0?`<div class="lv-km"><small>km ${nf(A.km,1)}</small><div><span>${nf(dist
 ${rv?`<div class="lv-rw${rop?' op':''}">${rop?`<div class="lv-rv" id="lvrv"><dl>${r.site.length?`<dt>Sur place</dt><dd>${li(r.site)}</dd>`:''}${r.take.length?`<dt>À emporter</dt><dd>${li(r.take)}</dd>`:''}</dl></div>`:''}<button data-lv="edit" data-k="ravito" aria-expanded="${rop}" aria-controls="lvrv"><span>Instructions ravito</span>${chev(rop?'M-5 13l7-7l7 7':'M2 3l7 7L2 17')}</button></div>`:''}</div>`}
 ${lvNut?`<div class="lv-nu" role="dialog" aria-label="Nutrition"><button class="lv-nx" data-lv="close" aria-label="Fermer Nutrition"><span><i></i></span></button><div class="lv-ns"><h2>Nutrition</h2>
 <div class="lv-g">${F.map(tile).join('')}${lvEd==='food'?`<div class="lv-ed"><input type="text" id="lved" list="lvfd" placeholder="Aliment" autocomplete="off" enterkeyhint="done" aria-label="Nom de l’aliment"><button data-lv="edok" aria-label="Ajouter cet aliment">OK</button><datalist id="lvfd">${names}</datalist></div>`:`<div><button class="p oth" data-lv="edit" data-k="food" aria-label="Ajouter un aliment">${ic('M14 4v20M4 14h20')}</button></div>`}</div></div></div>`:''}</div>
-<div class="lv-last">${lvNut?lvEd==='prise'&&pr?`<div>${fname(pr.f)}</div>${ed(pr.t,'Heure de la dernière prise')}`:`<div aria-live="polite"><small>Dernière prise</small>${pr?`${fname(pr.f)}${pr.q>1?` × ${nf(pr.q,2)}`:''} à ${lvHM(pr.t)}`:'Aucune'}</div>${pr?`<div class="lv-ac"><button data-lv="edit" data-k="prise" aria-label="Modifier l’heure de ${fname(pr.f)}, ${lvHM(pr.t)}">${pen}</button><button class="u" data-lv="unlog">Annuler</button></div>`:''}`
-:lvEd==='pass'?`<div>${c?esc(A.name):'Départ'}</div>${ed(N.at(c),c?'Heure du dernier passage':'Heure de départ')}`:`<div aria-live="polite"><small>Dernier passage</small>${pv}</div><div class="lv-ac"><button data-lv="edit" data-k="pass" aria-label="Dernier passage, ${pv}, modifier l’heure">${pen}</button>${c?`<button class="u" data-lv="undo" aria-label="Annuler le passage, ${esc(A.name)}">Annuler</button>`:''}</div>`}</div>
-<div class="lv-b">${lvNut?`<button class="lv-bk" data-lv="close">${chev('M10 3l-7 7 7 7')}<span>Retour course</span></button>`:`<button class="lv-go${lg}" data-lv="pass">${c+1===N.n-1&&/arriv/i.test(B.name)?'':'Passage '}${esc(B.name)}</button>`}</div>${rop?'<button class="lv-x" data-lv="close" aria-label="Fermer Instructions ravito"></button>':''}`,'point'+c);
+<div class="lv-last${lvNut?'':' co'}${iop?' op':''}">${lvNut?lvEd==='prise'&&pr?`<div>${fname(pr.f)}</div>${ed(pr.t,'Heure de la dernière prise')}`:`<div aria-live="polite"><small>Dernière prise</small>${pr?`${fname(pr.f)}${pr.q>1?` × ${nf(pr.q,2)}`:''} à ${lvHM(pr.t)}`:'Aucune'}</div>${pr?`<div class="lv-ac"><button data-lv="edit" data-k="prise" aria-label="Modifier l’heure de ${fname(pr.f)}, ${lvHM(pr.t)}">${pen}</button><button class="u" data-lv="unlog">Annuler</button></div>`:''}`
+:`<button class="lv-lp" data-lv="edit" data-k="info" aria-expanded="${iop}" aria-controls="lvps"><span aria-live="polite"><small>Dernier passage</small><span>${pv}</span></span>${c?`<span><small>Scénario ${SC[near.k].toLowerCase()}</small><b class="${dc(near.d)}">${df(near.d)}</b></span>`:''}${chev(iop?'M-5 13l7-7l7 7':'M2 3l7 7L2 17')}</button>${info}`}</div>
+<div class="lv-b">${lvNut?`<button class="lv-bk" data-lv="close">${chev('M10 3l-7 7 7 7')}<span>Retour course</span></button>`:`<button class="lv-go${lg}" data-lv="pass">${c+1===N.n-1&&/arriv/i.test(B.name)?'':'Passage '}${esc(B.name)}</button>`}</div>${rop||iop?`<button class="lv-x" data-lv="close" aria-label="Fermer ${rop?'Instructions ravito':'Dernier passage'}"></button>`:''}`,'point'+c);
   lvEta=eta;lvSeg=[N.at(c)+(c?(+A.pause||0)*6e4:0),eta];lvMin=-1;lvTick();
 }
 /* seule mise à jour automatique : le chrono, puis le temps restant et la position une fois par minute, et rien du tout quand l'écran est éteint */
@@ -2655,7 +2674,7 @@ function lvClock(txt,old){const [a,b]=(txt||'').split(':').map(Number);if(!Numbe
 function lvSetPass(p,i,txt){
   const N=lvNow(p),old=N.at(i),v=lvClock(txt,old);if(v==null||v===old)return;
   let lo=-Infinity,hi=Date.now()+(i?0:432e5);for(let k=0;k<N.n;k++){const x=N.at(k);if(!x)continue;if(k<i)lo=Math.max(lo,x);if(k>i)hi=Math.min(hi,x)}
-  if(v<=lo||v>hi){toast(i?'Cette heure n’est pas entre les points voisins':'Le départ doit être avant ton premier passage');return}
+  if(v<=lo||v>hi){toast(i?'Cette heure n’est pas entre les points voisins':'Le départ doit être avant ton premier passage');return false}
   if(i)LV.pass[p.pts[i].id]=v;else{LV.t0=v;delete LV.auto}
 }
 /* heure de la dernière prise : pendant sa section */
@@ -2683,8 +2702,8 @@ lvEl.addEventListener('click',e=>{
   else if(a==='pass'){if(now-lvLast<3000){lvDraw();return} /* double appui : le bouton désigne déjà le point suivant */
     if(now<LV.t0){toast('Le départ n’est pas encore passé : corrige l’heure si tu es déjà parti');lvDraw();return}
     const N=lvNow(p);LV.pass[p.pts[N.cur+1].id]=now;lvLast=now;navigator.vibrate?.(60)}
-  else if(a==='edit'){lvEd=/ravito|prof/.test(was)&&b.dataset.k===was?'':b.dataset.k;lvDraw();$('#lved')?.focus();return}
-  else if(a==='edok'){if(was==='pass')lvSetPass(p,lvNow(p).cur,txt);else if(was==='prise')lvSetPrise(p,txt);else if(was==='food')lvAddFood(p,txt)}
+  else if(a==='edit'){lvEd=/ravito|prof|info/.test(was)&&b.dataset.k===was||was==='pass'&&b.dataset.k==='info'?'':b.dataset.k;lvDraw();$('#lved')?.focus();return}
+  else if(a==='edok'){if(was==='pass')lvEd=lvSetPass(p,lvNow(p).cur,txt)===false?'pass':'info';else if(was==='prise')lvSetPrise(p,txt);else if(was==='food')lvAddFood(p,txt)}
   else if(a==='unlog')LV.log.pop();
   else if(a==='undo'){const c=lvNow(p).cur;if(c){
     /* les prises notées depuis ce passage reviennent dans la section d'avant ; le message permet de tout remettre */

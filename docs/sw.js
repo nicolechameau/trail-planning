@@ -1,6 +1,6 @@
 /* Hors ligne : toute l'app est en cache.
  * À CHAQUE mise en ligne, changer VERSION : sinon les téléphones gardent l'ancienne app. */
-const VERSION = '27.0';
+const VERSION = '28.0';
 const CACHE = 'tp-' + VERSION, FONTS = 'tp-fonts';
 const FILES = ['./', 'store.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap';
